@@ -1,0 +1,2481 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Sunu Dahira · CUDIS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════════════════════
+   SUNU DAHIRA — Design Système Institutionnel
+   Palette : Nuit profonde · Or institutionnel · Crème sable
+═══════════════════════════════════════════════════════════════ */
+:root {
+  /* Couleurs primaires */
+  --ink:        #0D1B2A;
+  --ink-80:     rgba(13,27,42,.8);
+  --ink-40:     rgba(13,27,42,.4);
+  --ink-12:     rgba(13,27,42,.12);
+  --ink-06:     rgba(13,27,42,.06);
+
+  /* Or institutionnel */
+  --gold:       #C49A2C;
+  --gold-light: #D4AE4A;
+  --gold-pale:  #F7EDD1;
+  --gold-faint: #FBF5E4;
+
+  /* Fond */
+  --canvas:     #F4F1EB;
+  --paper:      #FAFAF7;
+  --paper-2:    #F0EDE5;
+
+  /* Verts et rouges */
+  --emerald:    #1A6B47;
+  --emerald-bg: rgba(26,107,71,.08);
+  --crimson:    #B82C2C;
+  --crimson-bg: rgba(184,44,44,.08);
+  --sapphire:   #1A4B7A;
+  --sapphire-bg:rgba(26,75,122,.09);
+
+  /* Typographie */
+  --font-display: 'DM Serif Display', Georgia, serif;
+  --font-body:    'DM Sans', system-ui, sans-serif;
+
+  /* Rayons */
+  --r-xs: 6px;
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 18px;
+  --r-xl: 24px;
+
+  /* Ombres */
+  --shadow-xs: 0 1px 3px rgba(13,27,42,.07);
+  --shadow-sm: 0 2px 10px rgba(13,27,42,.08), 0 1px 3px rgba(13,27,42,.05);
+  --shadow-md: 0 6px 24px rgba(13,27,42,.10), 0 2px 8px rgba(13,27,42,.06);
+  --shadow-lg: 0 16px 48px rgba(13,27,42,.14), 0 4px 16px rgba(13,27,42,.08);
+  --shadow-gold: 0 8px 32px rgba(196,154,44,.25);
+
+  /* Layout */
+  --sidebar-w: 260px;
+  --topbar-h:  62px;
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html { scroll-behavior:smooth; font-size:16px; }
+body {
+  font-family:var(--font-body);
+  background:var(--canvas);
+  color:var(--ink);
+  min-height:100vh;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* ═══════════════ SPLASH ═══════════════ */
+#splash {
+  position:fixed; inset:0; z-index:9999;
+  background:var(--ink);
+  display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  transition:opacity .7s cubic-bezier(.4,0,.2,1), transform .7s cubic-bezier(.4,0,.2,1);
+}
+#splash.hide { opacity:0; transform:scale(1.02); pointer-events:none; }
+
+.splash-bg-pattern {
+  position:absolute; inset:0; opacity:.04;
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 48px, rgba(196,154,44,1) 48px, rgba(196,154,44,1) 49px),
+    repeating-linear-gradient(90deg, transparent, transparent 48px, rgba(196,154,44,1) 48px, rgba(196,154,44,1) 49px);
+}
+.splash-content {
+  position:relative; z-index:2;
+  display:flex; flex-direction:column; align-items:center;
+  animation:splashIn .9s cubic-bezier(.4,0,.2,1) both;
+}
+@keyframes splashIn { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+
+.splash-emblem {
+  width:88px; height:88px;
+  border:1px solid rgba(196,154,44,.35);
+  border-radius:var(--r-xl);
+  display:flex; align-items:center; justify-content:center;
+  margin-bottom:32px;
+  background:linear-gradient(135deg, rgba(196,154,44,.15), rgba(196,154,44,.05));
+  position:relative;
+}
+.splash-emblem::before {
+  content:'';
+  position:absolute; inset:-8px;
+  border:1px solid rgba(196,154,44,.12);
+  border-radius:28px;
+}
+.splash-emblem svg { color:var(--gold); }
+
+.splash-name {
+  font-family:var(--font-display);
+  font-size:38px; color:#fff;
+  letter-spacing:-.01em; line-height:1;
+  text-align:center; margin-bottom:6px;
+}
+.splash-name em { font-style:normal; color:var(--gold-light); }
+.splash-meta {
+  font-size:11px; color:rgba(255,255,255,.3);
+  letter-spacing:.14em; text-transform:uppercase;
+  text-align:center; margin-bottom:52px;
+}
+.splash-rule {
+  width:1px; height:48px;
+  background:linear-gradient(to bottom, transparent, rgba(196,154,44,.5), transparent);
+  margin-bottom:52px;
+}
+.splash-dots { display:flex; gap:6px; }
+.splash-dot {
+  width:6px; height:6px; border-radius:50%;
+  background:rgba(196,154,44,.3);
+  animation:dotBlink 1.4s ease-in-out infinite;
+}
+.splash-dot:nth-child(2){animation-delay:.2s}
+.splash-dot:nth-child(3){animation-delay:.4s}
+@keyframes dotBlink { 0%,100%{background:rgba(196,154,44,.2)} 50%{background:var(--gold-light)} }
+
+.splash-footer {
+  position:absolute; bottom:36px;
+  font-size:10px; color:rgba(255,255,255,.18);
+  letter-spacing:.1em; text-transform:uppercase;
+}
+
+/* ═══════════════ ONBOARDING ═══════════════ */
+#onboarding {
+  position:fixed; inset:0; z-index:9000;
+  background:var(--paper);
+  display:none; flex-direction:column; overflow:hidden;
+}
+#onboarding.visible { display:flex; }
+
+.ob-slides-wrap { flex:1; overflow:hidden; position:relative; }
+.ob-slides {
+  display:flex; height:100%;
+  transition:transform .5s cubic-bezier(.4,0,.2,1);
+}
+.ob-slide {
+  min-width:100%; height:100%;
+  display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  padding:48px 40px 0;
+}
+.ob-visual {
+  width:240px; height:200px; margin-bottom:48px;
+  position:relative; flex-shrink:0;
+  display:flex; align-items:center; justify-content:center;
+}
+.ob-title {
+  font-family:var(--font-display);
+  font-size:30px; color:var(--ink);
+  text-align:center; letter-spacing:-.01em; line-height:1.2;
+  margin-bottom:14px;
+}
+.ob-title em { font-style:italic; color:var(--gold); }
+.ob-desc {
+  font-size:15px; color:var(--ink-40);
+  text-align:center; line-height:1.7;
+  max-width:300px; font-weight:400;
+}
+.ob-dots {
+  display:flex; gap:6px; padding:28px 0 20px;
+  justify-content:center;
+}
+.ob-dot {
+  width:6px; height:6px; border-radius:99px;
+  background:var(--ink-12); transition:all .3s ease;
+}
+.ob-dot.active { width:24px; background:var(--ink); }
+.ob-footer { padding:0 24px 48px; display:flex; flex-direction:column; gap:10px; }
+.ob-btn-next {
+  width:100%; padding:16px;
+  background:var(--ink);
+  border:none; border-radius:var(--r-md);
+  color:white; font-size:15px; font-weight:600;
+  cursor:pointer; font-family:var(--font-body);
+  transition:all .2s; letter-spacing:.01em;
+  display:flex; align-items:center; justify-content:center; gap:8px;
+}
+.ob-btn-next:hover { background:#1a2d40; }
+.ob-btn-next:active { transform:scale(.98); }
+.ob-btn-skip {
+  width:100%; padding:12px; background:none; border:none;
+  color:var(--ink-40); font-size:14px; font-weight:500;
+  cursor:pointer; font-family:var(--font-body);
+  transition:color .15s;
+}
+.ob-btn-skip:hover { color:var(--ink-80); }
+
+/* Visuels onboarding */
+.ob-card-preview {
+  background:var(--ink); border-radius:var(--r-xl);
+  padding:20px; width:220px;
+  box-shadow:var(--shadow-lg);
+  border:1px solid rgba(196,154,44,.2);
+}
+.ob-card-label {
+  font-size:9px; text-transform:uppercase; letter-spacing:.12em;
+  color:var(--gold-light); font-weight:600; margin-bottom:12px;
+}
+.ob-card-title { font-size:18px; font-weight:700; color:white; margin-bottom:4px; }
+.ob-card-sub { font-size:11px; color:rgba(255,255,255,.35); }
+.ob-card-stats { display:flex; gap:6px; margin-top:14px; }
+.ob-cs { flex:1; background:rgba(255,255,255,.07); border-radius:8px; padding:10px 6px; text-align:center; }
+.ob-cs-v { font-size:18px; font-weight:700; color:var(--gold-light); }
+.ob-cs-l { font-size:8px; color:rgba(255,255,255,.3); margin-top:2px; text-transform:uppercase; }
+
+.ob-members-preview {
+  display:flex; flex-direction:column; gap:8px; width:220px;
+}
+.ob-m-item {
+  background:white; border-radius:var(--r-sm);
+  padding:12px 14px; display:flex; align-items:center; gap:10px;
+  border:1px solid var(--ink-06); box-shadow:var(--shadow-xs);
+}
+.ob-m-av { width:34px; height:34px; border-radius:50%; flex-shrink:0; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; color:white; }
+.ob-m-name { font-size:13px; font-weight:600; color:var(--ink); }
+.ob-m-role { font-size:10px; color:var(--ink-40); }
+.ob-badge { margin-left:auto; font-size:9px; font-weight:600; padding:3px 8px; border-radius:20px; }
+.ob-badge-ok { background:var(--emerald-bg); color:var(--emerald); }
+
+.ob-finance-preview {
+  width:220px; display:flex; flex-direction:column; gap:8px;
+}
+.ob-fin-row { display:flex; gap:8px; }
+.ob-fin-box {
+  flex:1; background:white; border-radius:var(--r-sm);
+  padding:14px 12px; border:1px solid var(--ink-06); box-shadow:var(--shadow-xs);
+}
+.ob-fin-v { font-size:20px; font-weight:700; color:var(--ink); }
+.ob-fin-l { font-size:9px; color:var(--ink-40); margin-top:2px; text-transform:uppercase; letter-spacing:.06em; }
+.ob-fin-bar {
+  background:white; border-radius:var(--r-sm);
+  padding:14px; border:1px solid var(--ink-06); box-shadow:var(--shadow-xs);
+}
+.ob-bars { display:flex; align-items:flex-end; gap:6px; height:48px; }
+.ob-bar { flex:1; border-radius:3px 3px 0 0; }
+
+/* ═══════════════ OVERLAY ═══════════════ */
+.overlay {
+  display:none; position:fixed; inset:0;
+  background:rgba(13,27,42,.5); z-index:200;
+  backdrop-filter:blur(4px);
+  -webkit-backdrop-filter:blur(4px);
+}
+.overlay.show { display:block; }
+
+/* ═══════════════ SIDEBAR ═══════════════ */
+.sidebar {
+  position:fixed; top:0; left:0;
+  width:var(--sidebar-w); height:100vh;
+  background:var(--ink);
+  display:flex; flex-direction:column;
+  z-index:300; overflow-y:auto; overflow-x:hidden;
+  transform:translateX(-100%);
+  transition:transform .3s cubic-bezier(.4,0,.2,1);
+  border-right:1px solid rgba(255,255,255,.04);
+}
+.sidebar.open { transform:translateX(0); }
+.sidebar::-webkit-scrollbar { width:3px; }
+.sidebar::-webkit-scrollbar-thumb { background:rgba(196,154,44,.2); border-radius:2px; }
+
+.sb-header {
+  padding:28px 22px 22px;
+  border-bottom:1px solid rgba(255,255,255,.06);
+  flex-shrink:0;
+  display:flex; align-items:center; justify-content:space-between;
+}
+.sb-brand-wrap { display:flex; align-items:center; gap:12px; }
+.sb-seal {
+  width:38px; height:38px; border-radius:var(--r-sm);
+  background:linear-gradient(135deg, rgba(196,154,44,.25), rgba(196,154,44,.08));
+  border:1px solid rgba(196,154,44,.3);
+  display:flex; align-items:center; justify-content:center;
+  flex-shrink:0;
+}
+.sb-seal svg { color:var(--gold); }
+.sb-title { font-size:14px; font-weight:700; color:rgba(255,255,255,.92); letter-spacing:.01em; }
+.sb-sub { font-size:10px; color:rgba(255,255,255,.3); margin-top:2px; letter-spacing:.04em; }
+.sb-close {
+  background:rgba(255,255,255,.06); border:none;
+  width:30px; height:30px; border-radius:8px;
+  display:flex; align-items:center; justify-content:center;
+  color:rgba(255,255,255,.4); cursor:pointer; transition:background .15s;
+}
+.sb-close:hover { background:rgba(255,255,255,.1); }
+
+.sb-section {
+  padding:20px 22px 6px;
+  font-size:9.5px; font-weight:600;
+  color:rgba(255,255,255,.2);
+  text-transform:uppercase; letter-spacing:.12em;
+  flex-shrink:0;
+}
+
+.nav-item {
+  display:flex; align-items:center; gap:11px;
+  padding:10px 22px; margin:1px 0;
+  color:rgba(255,255,255,.45); font-size:13.5px; font-weight:500;
+  cursor:pointer; transition:all .18s; text-decoration:none;
+  border:none; background:none; font-family:var(--font-body);
+  width:100%; text-align:left;
+  letter-spacing:.01em;
+}
+.nav-item:hover { color:rgba(255,255,255,.8); background:rgba(255,255,255,.05); }
+.nav-item.active {
+  color:var(--gold-light);
+  background:rgba(196,154,44,.12);
+  font-weight:600;
+  position:relative;
+}
+.nav-item.active::before {
+  content:''; position:absolute; left:0; top:50%; transform:translateY(-50%);
+  width:2px; height:60%; background:var(--gold);
+  border-radius:0 2px 2px 0;
+}
+.nav-icon { width:20px; text-align:center; flex-shrink:0; display:flex; align-items:center; justify-content:center; opacity:.8; }
+.nav-item.active .nav-icon { opacity:1; }
+
+.sb-footer {
+  margin-top:auto; padding:18px 22px;
+  border-top:1px solid rgba(255,255,255,.06);
+  flex-shrink:0;
+}
+.sb-user { display:flex; align-items:center; gap:10px; }
+.sb-av {
+  width:34px; height:34px; border-radius:50%;
+  background:linear-gradient(135deg, var(--gold), #a07e20);
+  display:flex; align-items:center; justify-content:center;
+  font-size:12px; font-weight:700; color:white; flex-shrink:0;
+}
+.sb-uname { font-size:13px; color:rgba(255,255,255,.85); font-weight:600; }
+.sb-urole { font-size:10px; color:var(--gold-light); opacity:.8; margin-top:1px; }
+
+/* ═══════════════ TOPBAR ═══════════════ */
+.topbar {
+  position:sticky; top:0; z-index:100;
+  background:rgba(244,241,235,.96);
+  backdrop-filter:blur(20px) saturate(160%);
+  -webkit-backdrop-filter:blur(20px) saturate(160%);
+  height:var(--topbar-h);
+  padding:0 20px;
+  display:flex; align-items:center; justify-content:space-between;
+  border-bottom:1px solid var(--ink-12);
+}
+.tb-left { display:flex; align-items:center; gap:14px; }
+.hamburger {
+  width:36px; height:36px; border-radius:var(--r-sm);
+  background:white; border:1px solid var(--ink-12);
+  display:flex; flex-direction:column; align-items:center;
+  justify-content:center; gap:4px; cursor:pointer;
+  box-shadow:var(--shadow-xs); transition:all .18s; flex-shrink:0;
+}
+.hamburger:active { transform:scale(.95); }
+.hamburger span { display:block; width:14px; height:1.5px; background:var(--ink); border-radius:2px; }
+.tb-brand { font-size:16px; font-weight:700; color:var(--ink); letter-spacing:-.01em; line-height:1.1; }
+.tb-brand small { display:block; font-size:10px; color:var(--ink-40); font-weight:400; letter-spacing:.02em; }
+.tb-right { display:flex; align-items:center; gap:8px; }
+.tb-btn {
+  width:36px; height:36px; border-radius:var(--r-sm);
+  background:white; border:1px solid var(--ink-12);
+  display:flex; align-items:center; justify-content:center;
+  cursor:pointer; position:relative;
+  box-shadow:var(--shadow-xs); transition:all .18s;
+}
+.tb-btn:active { transform:scale(.95); }
+.notif-badge {
+  position:absolute; top:-4px; right:-4px;
+  width:16px; height:16px; border-radius:50%;
+  background:var(--crimson); border:2px solid var(--canvas);
+  font-size:7px; color:white; display:flex;
+  align-items:center; justify-content:center; font-weight:700;
+}
+.tb-av-btn {
+  width:36px; height:36px; border-radius:50%;
+  background:linear-gradient(135deg, var(--gold), #a07e20);
+  display:flex; align-items:center; justify-content:center;
+  font-size:11px; font-weight:700; color:white; cursor:pointer;
+  box-shadow:0 2px 8px rgba(196,154,44,.35);
+}
+
+/* ═══════════════ PAGES ═══════════════ */
+.page { display:none; padding:24px 20px 100px; }
+.page.active { display:block; }
+@keyframes fadeUp { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
+.page.active > * { animation:fadeUp .3s ease both; }
+.page.active > *:nth-child(2){animation-delay:.04s}
+.page.active > *:nth-child(3){animation-delay:.08s}
+.page.active > *:nth-child(4){animation-delay:.12s}
+.page.active > *:nth-child(5){animation-delay:.16s}
+
+/* ═══════════════ PAGE HEADER ═══════════════ */
+.page-hdr { margin-bottom:24px; }
+.page-hdr h2 {
+  font-family:var(--font-display);
+  font-size:28px; color:var(--ink);
+  letter-spacing:-.01em; line-height:1.1;
+}
+.page-hdr p { font-size:13px; color:var(--ink-40); margin-top:5px; font-weight:400; }
+
+/* ═══════════════ HERO DASHBOARD ═══════════════ */
+.hero {
+  background:var(--ink); border-radius:var(--r-xl);
+  padding:28px 24px; margin-bottom:20px;
+  position:relative; overflow:hidden;
+}
+.hero-pattern {
+  position:absolute; inset:0; opacity:.025;
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 32px, rgba(196,154,44,1) 32px, rgba(196,154,44,1) 33px),
+    repeating-linear-gradient(90deg, transparent, transparent 32px, rgba(196,154,44,1) 32px, rgba(196,154,44,1) 33px);
+  pointer-events:none;
+}
+.hero-glow {
+  position:absolute; bottom:-60px; right:-60px;
+  width:300px; height:300px; border-radius:50%;
+  background:radial-gradient(circle, rgba(196,154,44,.12) 0%, transparent 70%);
+  pointer-events:none;
+}
+.hero-content { position:relative; z-index:1; }
+.hero-kicker {
+  display:inline-flex; align-items:center; gap:5px;
+  font-size:9.5px; font-weight:600; letter-spacing:.12em;
+  text-transform:uppercase; color:var(--gold-light);
+  background:rgba(196,154,44,.12); border:1px solid rgba(196,154,44,.2);
+  padding:4px 10px; border-radius:20px; margin-bottom:14px;
+}
+.hero-title {
+  font-family:var(--font-display);
+  font-size:24px; color:white; line-height:1.2;
+  letter-spacing:-.01em; margin-bottom:4px;
+}
+.hero-sub { font-size:12px; color:rgba(255,255,255,.35); font-weight:400; }
+.hero-divider {
+  width:100%; height:1px;
+  background:linear-gradient(to right, rgba(196,154,44,.2), transparent);
+  margin:20px 0;
+}
+.hero-stats { display:flex; }
+.h-stat {
+  flex:1; text-align:center;
+  padding:0 8px; position:relative;
+}
+.h-stat:not(:last-child)::after {
+  content:''; position:absolute; right:0; top:50%; transform:translateY(-50%);
+  width:1px; height:60%; background:rgba(255,255,255,.07);
+}
+.h-stat .val { font-size:24px; font-weight:700; color:white; letter-spacing:-.03em; line-height:1; }
+.h-stat .lbl { font-size:9px; color:rgba(255,255,255,.3); margin-top:5px; text-transform:uppercase; letter-spacing:.08em; font-weight:500; }
+.h-stat .val em { font-style:normal; color:var(--gold-light); font-size:16px; }
+
+/* ═══════════════ STAT CARDS ═══════════════ */
+.stat-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:20px; }
+.stat-card {
+  background:white; border-radius:var(--r-lg);
+  padding:18px; border:1px solid var(--ink-06);
+  box-shadow:var(--shadow-xs); transition:all .2s;
+}
+.stat-card:hover { box-shadow:var(--shadow-md); transform:translateY(-1px); }
+.sc-ico {
+  width:36px; height:36px; border-radius:var(--r-sm);
+  display:flex; align-items:center; justify-content:center;
+  margin-bottom:14px; font-size:16px;
+}
+.sc-ico-gold { background:var(--gold-faint); color:var(--gold); border:1px solid rgba(196,154,44,.2); }
+.sc-ico-green { background:var(--emerald-bg); color:var(--emerald); }
+.sc-ico-blue  { background:var(--sapphire-bg); color:var(--sapphire); }
+.sc-ico-red   { background:var(--crimson-bg); color:var(--crimson); }
+.sc-val { font-size:24px; font-weight:700; color:var(--ink); letter-spacing:-.03em; line-height:1; }
+.sc-lbl { font-size:11.5px; color:var(--ink-40); margin-top:4px; font-weight:400; }
+.sc-trend {
+  display:inline-flex; align-items:center; gap:3px;
+  font-size:10px; font-weight:600; padding:3px 8px;
+  border-radius:20px; margin-top:10px;
+}
+.t-up { color:var(--emerald); background:var(--emerald-bg); }
+.t-dn { color:var(--crimson); background:var(--crimson-bg); }
+.t-neu { color:var(--sapphire); background:var(--sapphire-bg); }
+
+/* ═══════════════ QUICK ACTIONS ═══════════════ */
+.qa-row { display:flex; gap:8px; overflow-x:auto; scrollbar-width:none; margin-bottom:20px; padding-bottom:2px; }
+.qa-row::-webkit-scrollbar { display:none; }
+.qa-btn {
+  flex-shrink:0; display:flex; align-items:center; gap:10px;
+  background:white; border:1px solid var(--ink-12);
+  border-radius:var(--r-lg); padding:14px 16px;
+  cursor:pointer; transition:all .18s;
+  box-shadow:var(--shadow-xs);
+  min-width:fit-content;
+}
+.qa-btn:hover { border-color:rgba(13,27,42,.24); box-shadow:var(--shadow-sm); }
+.qa-btn:active { transform:scale(.97); }
+.qa-ico {
+  width:36px; height:36px; border-radius:var(--r-sm);
+  background:var(--ink); color:white;
+  display:flex; align-items:center; justify-content:center;
+  font-size:16px; flex-shrink:0;
+}
+.qa-lbl { font-size:13px; font-weight:600; color:var(--ink); white-space:nowrap; }
+.qa-sub { font-size:10.5px; color:var(--ink-40); margin-top:1px; white-space:nowrap; }
+
+/* ═══════════════ SECTION TITLE ═══════════════ */
+.sec-hdr {
+  display:flex; align-items:center; justify-content:space-between;
+  margin-bottom:12px;
+}
+.sec-hdr h3 { font-size:15px; font-weight:700; color:var(--ink); letter-spacing:-.01em; }
+.sec-hdr a, .sec-hdr button.link {
+  font-size:12px; color:var(--sapphire); font-weight:600;
+  text-decoration:none; background:none; border:none;
+  cursor:pointer; font-family:var(--font-body);
+}
+
+/* ═══════════════ CARD ═══════════════ */
+.card {
+  background:white; border-radius:var(--r-xl);
+  border:1px solid var(--ink-06); box-shadow:var(--shadow-xs);
+  overflow:hidden; margin-bottom:16px;
+}
+.card-hdr {
+  padding:16px 20px;
+  display:flex; align-items:center; justify-content:space-between;
+  border-bottom:1px solid var(--ink-06);
+}
+.card-hdr h4 { font-size:14px; font-weight:700; color:var(--ink); letter-spacing:-.01em; }
+.card-hdr a, .card-hdr button.link {
+  font-size:11.5px; color:var(--sapphire); font-weight:600;
+  text-decoration:none; background:none; border:none; cursor:pointer;
+  font-family:var(--font-body);
+}
+
+/* ═══════════════ HEURES DE PRIÈRES ═══════════════ */
+.prayer-card {
+  background:var(--ink);
+  border-radius:var(--r-xl); margin-bottom:20px;
+  overflow:hidden; position:relative;
+  border:1px solid rgba(196,154,44,.15);
+  box-shadow:var(--shadow-lg);
+}
+.prayer-bg {
+  position:absolute; inset:0; opacity:.03;
+  background-image:
+    repeating-linear-gradient(45deg, transparent, transparent 24px, rgba(196,154,44,1) 24px, rgba(196,154,44,1) 25px),
+    repeating-linear-gradient(-45deg, transparent, transparent 24px, rgba(196,154,44,1) 24px, rgba(196,154,44,1) 25px);
+  pointer-events:none;
+}
+.prayer-header {
+  display:flex; align-items:flex-start; justify-content:space-between;
+  padding:20px 22px 16px; position:relative; z-index:1;
+}
+.prayer-label {
+  font-size:9.5px; text-transform:uppercase; letter-spacing:.12em;
+  color:var(--gold-light); font-weight:600; margin-bottom:8px;
+}
+.prayer-hijri { font-size:12px; color:rgba(255,255,255,.4); font-weight:400; }
+.prayer-next { text-align:right; }
+.prayer-next-label { font-size:9px; color:rgba(255,255,255,.3); text-transform:uppercase; letter-spacing:.08em; margin-bottom:3px; }
+.prayer-next-name { font-size:16px; font-weight:700; color:var(--gold-light); }
+.prayer-next-time { font-size:28px; font-weight:700; color:white; letter-spacing:-.03em; line-height:1.1; }
+.prayer-countdown { font-size:11px; color:rgba(196,154,44,.7); margin-top:4px; font-weight:500; }
+.prayer-grid {
+  display:grid; grid-template-columns:repeat(5,1fr);
+  border-top:1px solid rgba(255,255,255,.05);
+  position:relative; z-index:1;
+}
+.prayer-item {
+  padding:14px 6px; text-align:center;
+  border-right:1px solid rgba(255,255,255,.05);
+  position:relative; transition:background .2s;
+}
+.prayer-item:last-child { border-right:none; }
+.prayer-item.current { background:rgba(196,154,44,.1); }
+.prayer-item.current::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:1px;
+  background:linear-gradient(to right, transparent, var(--gold), transparent);
+}
+.prayer-item.passed { opacity:.4; }
+.p-icon { font-size:16px; margin-bottom:5px; }
+.p-name {
+  font-size:9.5px; font-weight:600; color:rgba(255,255,255,.4);
+  text-transform:uppercase; letter-spacing:.06em; margin-bottom:4px;
+}
+.prayer-item.current .p-name { color:var(--gold-light); }
+.p-time { font-size:14px; font-weight:700; color:rgba(255,255,255,.85); letter-spacing:-.02em; }
+.prayer-item.current .p-time { color:white; }
+
+/* ═══════════════ MEMBERS LIST ═══════════════ */
+.m-row {
+  display:flex; align-items:center; gap:13px;
+  padding:14px 20px; border-bottom:1px solid var(--ink-06);
+  cursor:pointer; transition:background .15s;
+}
+.m-row:last-child { border-bottom:none; }
+.m-row:hover { background:var(--ink-06); }
+.m-av {
+  width:40px; height:40px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:13px; font-weight:700; color:white; flex-shrink:0;
+}
+.m-info { flex:1; min-width:0; }
+.m-name { font-size:13.5px; font-weight:600; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.m-meta { font-size:11px; color:var(--ink-40); margin-top:2px; }
+.m-right { text-align:right; flex-shrink:0; }
+.badge { font-size:10px; font-weight:600; padding:3px 9px; border-radius:20px; display:inline-block; }
+.b-ok   { background:var(--emerald-bg); color:var(--emerald); }
+.b-late { background:var(--crimson-bg); color:var(--crimson); }
+.b-sym  { background:var(--gold-faint); color:#9a7820; }
+.m-amount { font-size:12px; font-weight:600; color:var(--ink-80); margin-top:4px; }
+
+/* ═══════════════ EVENTS LIST ═══════════════ */
+.ev-row {
+  display:flex; align-items:flex-start; gap:14px;
+  padding:16px 20px; border-bottom:1px solid var(--ink-06);
+  cursor:pointer; transition:background .15s;
+}
+.ev-row:last-child { border-bottom:none; }
+.ev-row:hover { background:var(--ink-06); }
+.ev-date {
+  min-width:42px; text-align:center;
+  background:var(--ink-06); border-radius:var(--r-sm);
+  padding:8px 4px; flex-shrink:0;
+}
+.ev-day { font-size:20px; font-weight:700; color:var(--ink); line-height:1; }
+.ev-mon { font-size:9px; color:var(--ink-40); text-transform:uppercase; letter-spacing:.06em; margin-top:1px; font-weight:600; }
+.ev-info { flex:1; min-width:0; }
+.ev-title { font-size:13.5px; font-weight:600; color:var(--ink); }
+.ev-desc { font-size:11px; color:var(--ink-40); margin-top:2px; }
+.ev-tag { font-size:9px; font-weight:600; padding:2px 8px; border-radius:20px; display:inline-block; margin-top:5px; text-transform:uppercase; letter-spacing:.06em; }
+.t-reu  { background:var(--sapphire-bg); color:var(--sapphire); }
+.t-spi  { background:var(--gold-faint); color:#9a7820; }
+.t-soc  { background:var(--emerald-bg); color:var(--emerald); }
+
+/* ═══════════════ FINANCES ═══════════════ */
+.fin-2col { display:grid; grid-template-columns:1fr 1fr; }
+.fin-box { padding:18px 20px; }
+.fin-box:first-child { border-right:1px solid var(--ink-06); }
+.fb-lbl { font-size:10px; color:var(--ink-40); text-transform:uppercase; letter-spacing:.08em; font-weight:600; }
+.fb-amt { font-size:26px; font-weight:700; margin-top:5px; letter-spacing:-.04em; }
+.fb-rec .fb-amt { color:var(--emerald); }
+.fb-dep .fb-amt { color:var(--crimson); }
+.fb-sub { font-size:10px; color:var(--ink-40); margin-top:3px; }
+.bar-section { padding:16px 20px; border-top:1px solid var(--ink-06); }
+.bc-lbl { font-size:11px; color:var(--ink-40); margin-bottom:14px; }
+.bars { display:flex; align-items:flex-end; gap:6px; height:64px; }
+.bar-col { flex:1; display:flex; flex-direction:column; align-items:center; gap:4px; }
+.bar-fill { width:100%; border-radius:3px 3px 0 0; }
+.bar-lbl { font-size:8.5px; color:var(--ink-40); }
+
+.tr-row {
+  display:flex; align-items:center; gap:12px;
+  padding:14px 20px; border-bottom:1px solid var(--ink-06);
+  cursor:pointer; transition:background .15s;
+}
+.tr-row:last-child { border-bottom:none; }
+.tr-row:hover { background:var(--ink-06); }
+.tr-ico {
+  width:38px; height:38px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center; flex-shrink:0;
+}
+.tr-info { flex:1; min-width:0; }
+.tr-name { font-size:13px; font-weight:600; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.tr-date { font-size:11px; color:var(--ink-40); margin-top:2px; }
+.tr-amount { font-size:15px; font-weight:700; flex-shrink:0; }
+.tr-rec { color:var(--emerald); }
+.tr-dep { color:var(--crimson); }
+
+/* ═══════════════ PROGRESS BARS ═══════════════ */
+.prog-item { padding:14px 20px; border-bottom:1px solid var(--ink-06); }
+.prog-item:last-child { border-bottom:none; }
+.prog-row { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
+.prog-name { font-size:13px; font-weight:600; color:var(--ink); }
+.prog-pct { font-size:13px; font-weight:700; color:var(--ink); }
+.prog-track { height:5px; background:var(--ink-06); border-radius:99px; overflow:hidden; }
+.prog-fill { height:100%; border-radius:99px; background:var(--ink); transition:width .6s ease; }
+.prog-fill.warn { background:var(--crimson); }
+.prog-sub { font-size:10.5px; color:var(--ink-40); margin-top:5px; }
+
+/* ═══════════════ CORAN / HIZB ═══════════════ */
+.hizb-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:8px; padding:16px; }
+.hizb-cell {
+  aspect-ratio:1; border-radius:var(--r-sm);
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  cursor:pointer; transition:all .2s; border:1.5px solid transparent;
+}
+.juz-lbl { font-size:8px; font-weight:600; opacity:.6; letter-spacing:.04em; }
+.juz-num { font-size:15px; font-weight:700; line-height:1.2; }
+.hizb-free { background:var(--canvas); color:var(--ink-40); border-color:var(--ink-12); }
+.hizb-free:hover { background:var(--paper); border-color:var(--ink-40); color:var(--ink); }
+.hizb-mine { background:var(--ink); color:white; box-shadow:var(--shadow-md); }
+.hizb-mine .juz-lbl { opacity:.5; }
+.hizb-taken { background:var(--paper-2); color:var(--ink-40); border-color:var(--ink-06); opacity:.7; }
+.hizb-done { background:var(--emerald-bg); color:var(--emerald); border-color:rgba(26,107,71,.25); }
+
+/* ═══════════════ ANNONCES ═══════════════ */
+.ann-item { padding:18px 20px; border-bottom:1px solid var(--ink-06); }
+.ann-item:last-child { border-bottom:none; }
+.ann-top { display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+.ann-av {
+  width:32px; height:32px; border-radius:50%;
+  background:var(--ink); color:white;
+  display:flex; align-items:center; justify-content:center;
+  font-size:11px; font-weight:700; flex-shrink:0;
+}
+.ann-author { font-size:12.5px; font-weight:600; color:var(--ink); }
+.ann-date { font-size:10.5px; color:var(--ink-40); margin-top:1px; }
+.ann-title { font-size:14px; font-weight:700; color:var(--ink); margin-bottom:5px; letter-spacing:-.01em; }
+.ann-body { font-size:13px; color:var(--ink-80); line-height:1.65; }
+.ann-urgent { background:var(--crimson-bg); color:var(--crimson); font-size:10px; font-weight:600; padding:3px 8px; border-radius:20px; margin-left:auto; }
+
+/* ═══════════════ SEARCH ═══════════════ */
+.search-box {
+  display:flex; align-items:center; gap:10px;
+  background:white; border:1.5px solid var(--ink-12);
+  border-radius:var(--r-md); padding:11px 15px;
+  margin-bottom:14px; transition:border-color .18s, box-shadow .18s;
+  box-shadow:var(--shadow-xs);
+}
+.search-box:focus-within { border-color:var(--ink); box-shadow:0 0 0 3px var(--ink-06); }
+.search-box input { flex:1; border:none; outline:none; font-size:14px; background:none; font-family:var(--font-body); color:var(--ink); font-weight:500; }
+.search-box input::placeholder { color:var(--ink-40); }
+.search-box span { color:var(--ink-40); display:flex; }
+
+/* ═══════════════ FILTER TABS ═══════════════ */
+.filter-tabs { display:flex; gap:6px; overflow-x:auto; scrollbar-width:none; margin-bottom:16px; }
+.filter-tabs::-webkit-scrollbar { display:none; }
+.ftab {
+  padding:7px 14px; border-radius:20px; font-size:12px; font-weight:600;
+  cursor:pointer; white-space:nowrap;
+  border:1.5px solid var(--ink-12); background:white;
+  color:var(--ink-40); transition:all .18s;
+  font-family:var(--font-body);
+}
+.ftab.active { background:var(--ink); color:white; border-color:var(--ink); }
+.ftab:hover:not(.active) { color:var(--ink); border-color:var(--ink-40); }
+
+/* ═══════════════ EMPTY STATE ═══════════════ */
+.empty { text-align:center; padding:48px 20px; color:var(--ink-40); }
+.empty svg { margin-bottom:12px; opacity:.3; }
+.empty p { font-size:13px; font-weight:500; }
+
+/* ═══════════════ MODAL ═══════════════ */
+.modal-bg {
+  display:none; position:fixed; inset:0;
+  background:rgba(13,27,42,.6); z-index:500;
+  align-items:flex-end; justify-content:center;
+  backdrop-filter:blur(4px);
+}
+.modal-bg.show { display:flex; }
+.modal {
+  background:white; border-radius:var(--r-xl) var(--r-xl) 0 0;
+  padding:28px 22px 40px; width:100%; max-width:560px;
+  max-height:90vh; overflow-y:auto;
+  animation:slideUp .3s cubic-bezier(.4,0,.2,1);
+}
+@keyframes slideUp { from{transform:translateY(100%);opacity:.5} to{transform:translateY(0);opacity:1} }
+.modal-hdr { display:flex; align-items:center; justify-content:space-between; margin-bottom:24px; }
+.modal-hdr h3 { font-family:var(--font-display); font-size:22px; color:var(--ink); }
+.modal-close {
+  background:var(--canvas); border:none; width:32px; height:32px;
+  border-radius:50%; cursor:pointer;
+  display:flex; align-items:center; justify-content:center;
+  color:var(--ink-40); transition:background .15s;
+}
+.modal-close:hover { background:var(--paper-2); }
+.form-group { margin-bottom:16px; }
+.form-group label {
+  display:block; font-size:11px; font-weight:700; color:var(--ink-40);
+  margin-bottom:6px; text-transform:uppercase; letter-spacing:.07em;
+}
+.form-group input, .form-group select, .form-group textarea {
+  width:100%; padding:12px 14px;
+  border:1.5px solid var(--ink-12);
+  border-radius:var(--r-sm);
+  font-size:14px; font-family:var(--font-body);
+  background:var(--paper); color:var(--ink); outline:none;
+  transition:border-color .18s, box-shadow .18s;
+  font-weight:500; appearance:none;
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+  border-color:var(--ink); box-shadow:0 0 0 3px var(--ink-06);
+  background:white;
+}
+.form-group textarea { resize:vertical; min-height:90px; }
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.btn-primary {
+  width:100%; padding:15px;
+  background:var(--ink); border:none; border-radius:var(--r-md);
+  color:white; font-size:15px; font-weight:700; cursor:pointer;
+  font-family:var(--font-body); transition:all .2s; margin-top:6px;
+  letter-spacing:.01em;
+}
+.btn-primary:hover { background:#1a2d40; }
+.btn-primary:active { transform:scale(.99); opacity:.95; }
+.btn-secondary {
+  padding:11px 18px; background:var(--canvas);
+  border:1.5px solid var(--ink-12); border-radius:var(--r-sm);
+  color:var(--ink-80); font-size:13px; font-weight:600;
+  cursor:pointer; font-family:var(--font-body); transition:all .15s;
+}
+.btn-danger {
+  padding:11px 18px; background:var(--crimson-bg);
+  border:1.5px solid rgba(184,44,44,.15); border-radius:var(--r-sm);
+  color:var(--crimson); font-size:13px; font-weight:600;
+  cursor:pointer; font-family:var(--font-body);
+}
+
+/* ═══════════════ DETAIL PANEL ═══════════════ */
+.detail-modal {
+  display:none; position:fixed; inset:0;
+  background:rgba(13,27,42,.6); z-index:500;
+  align-items:flex-end;
+  backdrop-filter:blur(4px);
+}
+.detail-modal.show { display:flex; }
+.detail-panel {
+  background:var(--paper); border-radius:var(--r-xl) var(--r-xl) 0 0;
+  padding:28px 22px 40px; width:100%; max-height:90vh;
+  overflow-y:auto; animation:slideUp .3s cubic-bezier(.4,0,.2,1);
+}
+.detail-av {
+  width:68px; height:68px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:22px; font-weight:700; color:white; margin:0 auto 14px;
+}
+.detail-name { font-family:var(--font-display); font-size:22px; text-align:center; color:var(--ink); }
+.detail-role { font-size:12px; color:var(--ink-40); text-align:center; margin-top:4px; }
+.detail-info { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:20px 0; }
+.di-box { background:white; border-radius:var(--r-md); padding:13px 14px; border:1px solid var(--ink-06); }
+.di-lbl { font-size:9px; text-transform:uppercase; letter-spacing:.09em; color:var(--ink-40); font-weight:700; }
+.di-val { font-size:13.5px; font-weight:600; color:var(--ink); margin-top:4px; }
+.detail-actions { display:flex; gap:10px; margin-top:18px; }
+.detail-actions button { flex:1; }
+
+/* ═══════════════ COTIS DETAIL ═══════════════ */
+.cotis-header {
+  background:var(--ink); padding:28px 22px 22px; text-align:center;
+  position:relative;
+}
+.cotis-summary {
+  display:grid; grid-template-columns:1fr 1fr 1fr;
+  border-bottom:1px solid var(--ink-06);
+}
+.cs-box { padding:16px; text-align:center; border-right:1px solid var(--ink-06); }
+.cs-box:last-child { border-right:none; }
+.cs-num { font-size:24px; font-weight:700; }
+.cs-lbl { font-size:9.5px; color:var(--ink-40); margin-top:3px; text-transform:uppercase; letter-spacing:.06em; font-weight:600; }
+.cd-year-nav {
+  display:flex; align-items:center; justify-content:space-between;
+  padding:14px 20px; border-bottom:1px solid var(--ink-06);
+}
+.cd-year { font-size:16px; font-weight:700; color:var(--ink); }
+.cd-yr-btn {
+  width:32px; height:32px; border-radius:50%;
+  border:1.5px solid var(--ink-12); background:white; cursor:pointer;
+  display:flex; align-items:center; justify-content:center; transition:all .15s;
+}
+.cd-yr-btn:hover { border-color:var(--ink); color:var(--ink); }
+.cd-months { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; padding:16px; }
+.cd-month-cell {
+  border-radius:var(--r-md); padding:14px 8px; text-align:center;
+  cursor:pointer; border:1.5px solid transparent; transition:all .2s; position:relative;
+}
+.cdm-paid { background:var(--emerald-bg); border-color:rgba(26,107,71,.2); }
+.cdm-due  { background:var(--crimson-bg); border-color:rgba(184,44,44,.15); }
+.cdm-future { background:var(--canvas); border-color:var(--ink-06); }
+.cdm-name { font-size:13px; font-weight:700; display:block; }
+.cdm-amount { font-size:10.5px; display:block; margin-top:3px; }
+.cdm-check { position:absolute; top:5px; right:7px; font-size:11px; }
+.cd-total-bar {
+  display:flex; justify-content:space-between; align-items:center;
+  padding:14px 20px; background:var(--canvas); border-top:1px solid var(--ink-06);
+}
+.cd-total-label { font-size:12px; color:var(--ink-40); font-weight:600; }
+.cd-total-val { font-size:20px; font-weight:700; color:var(--emerald); }
+
+/* ═══════════════ NOTIFICATIONS ═══════════════ */
+.notif-item {
+  display:flex; gap:12px; padding:15px 20px;
+  border-bottom:1px solid var(--ink-06); cursor:pointer; transition:background .15s;
+}
+.notif-item.unread { background:rgba(13,27,42,.03); }
+.notif-item:hover { background:var(--ink-06); }
+.notif-item:last-child { border-bottom:none; }
+.notif-dot { width:7px; height:7px; border-radius:50%; background:var(--sapphire); margin-top:6px; flex-shrink:0; }
+.notif-dot.read { background:transparent; border:1.5px solid var(--ink-12); }
+.notif-text { font-size:13px; color:var(--ink); line-height:1.5; font-weight:500; }
+.notif-time { font-size:10.5px; color:var(--ink-40); margin-top:3px; }
+
+/* ═══════════════ COTIS MEMBERS ═══════════════ */
+.member-cotis-row {
+  display:flex; align-items:center; gap:12px;
+  padding:14px 20px; border-bottom:1px solid var(--ink-06);
+  cursor:pointer; transition:background .15s;
+}
+.member-cotis-row:last-child { border-bottom:none; }
+.member-cotis-row:hover { background:var(--ink-06); }
+.cotis-months-mini { display:flex; gap:3px; flex-wrap:wrap; margin-top:5px; }
+.cmm { width:18px; height:18px; border-radius:4px; font-size:7px; display:flex; align-items:center; justify-content:center; font-weight:700; }
+.cmm-paid { background:var(--emerald); color:white; }
+.cmm-due  { background:var(--crimson); color:white; }
+.cmm-future { background:var(--ink-12); color:var(--ink-40); }
+
+/* ═══════════════ TOAST ═══════════════ */
+.toast {
+  position:fixed; bottom:90px; left:50%;
+  transform:translateX(-50%) translateY(12px);
+  background:var(--ink); color:white;
+  padding:11px 20px; border-radius:var(--r-lg);
+  font-size:13px; font-weight:600; z-index:1000;
+  opacity:0; transition:all .25s cubic-bezier(.4,0,.2,1);
+  pointer-events:none; white-space:nowrap;
+  box-shadow:var(--shadow-lg);
+}
+.toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+
+/* ═══════════════ BOTTOM NAV ═══════════════ */
+.bottom-nav {
+  position:fixed; bottom:0; left:0; right:0;
+  background:rgba(244,241,235,.97);
+  backdrop-filter:blur(20px);
+  border-top:1px solid var(--ink-12);
+  display:flex; padding:10px 0 max(10px,env(safe-area-inset-bottom));
+  z-index:100;
+}
+.bn-item {
+  flex:1; display:flex; flex-direction:column; align-items:center;
+  gap:3px; cursor:pointer; padding:3px 0; transition:all .18s;
+}
+.bn-icon { font-size:20px; line-height:1; display:flex; align-items:center; justify-content:center; height:24px; color:var(--ink-40); transition:color .18s; }
+.bn-lbl { font-size:9.5px; font-weight:600; color:var(--ink-40); transition:color .18s; }
+.bn-item.active .bn-icon { color:var(--ink); }
+.bn-item.active .bn-lbl { color:var(--ink); }
+.bn-add { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; cursor:pointer; margin-top:-22px; }
+.bn-add-circle {
+  width:52px; height:52px; border-radius:50%;
+  background:var(--ink);
+  display:flex; align-items:center; justify-content:center;
+  font-size:24px; color:white; border:3px solid var(--canvas);
+  box-shadow:0 4px 18px rgba(13,27,42,.4);
+  transition:transform .18s;
+}
+.bn-add:active .bn-add-circle { transform:scale(.92); }
+.bn-add span { font-size:9.5px; font-weight:700; color:var(--ink-40); margin-top:2px; }
+
+/* ═══════════════ FAB ═══════════════ */
+.fab {
+  position:fixed; bottom:82px; right:18px;
+  width:52px; height:52px; border-radius:50%;
+  background:var(--ink); border:none;
+  color:white; font-size:24px; cursor:pointer;
+  box-shadow:var(--shadow-lg); z-index:90;
+  display:none; align-items:center; justify-content:center;
+  transition:transform .18s;
+}
+.fab:hover { transform:translateY(-2px); }
+.fab:active { transform:scale(.93); }
+
+/* ═══════════════ DETAIL ÉVÉNEMENT ═══════════════ */
+.dev-banner {
+  height:80px; background:var(--ink); position:relative; overflow:hidden;
+}
+.dev-banner-pattern {
+  position:absolute; inset:0; opacity:.04;
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 16px, rgba(196,154,44,1) 16px, rgba(196,154,44,1) 17px),
+    repeating-linear-gradient(90deg, transparent, transparent 16px, rgba(196,154,44,1) 16px, rgba(196,154,44,1) 17px);
+}
+
+/* ═══════════════ DESKTOP ═══════════════ */
+@media(min-width:768px){
+  .sidebar { transform:translateX(0) !important; }
+  .overlay { display:none !important; }
+  .hamburger, .bottom-nav { display:none !important; }
+  .main { margin-left:var(--sidebar-w); }
+  .topbar { padding:0 32px; }
+  .page { padding:28px 32px 40px; }
+  .stat-grid { grid-template-columns:repeat(4,1fr); gap:14px; }
+  .qa-row { overflow-x:visible; flex-wrap:wrap; }
+  .two-col { display:grid; grid-template-columns:1fr 360px; gap:16px; }
+  .two-col .card { margin-bottom:0; }
+  .bottom-row { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .bottom-row .card { margin-bottom:0; }
+  .modal-bg { align-items:center; }
+  .modal { border-radius:var(--r-xl); max-width:520px; padding:32px 28px 40px; }
+  .detail-modal { align-items:center; }
+  .detail-panel { border-radius:var(--r-xl); max-width:500px; margin:auto; max-height:80vh; }
+  .fab { display:none !important; }
+}
+@media(min-width:1200px){
+  :root { --sidebar-w:272px; }
+  .page { padding:32px 40px 40px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ SPLASH ═══════════════ -->
+<div id="splash">
+  <div class="splash-bg-pattern"></div>
+  <div class="splash-content">
+    <div class="splash-emblem">
+      <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+        <line x1="9" y1="7" x2="15" y2="7" stroke-width="1.1" opacity=".6"/>
+        <line x1="9" y1="10" x2="15" y2="10" stroke-width="1.1" opacity=".6"/>
+        <line x1="9" y1="13" x2="13" y2="13" stroke-width="1.1" opacity=".6"/>
+      </svg>
+    </div>
+    <div class="splash-name">Sunu <em>Dahira</em></div>
+    <div class="splash-meta">CUDIS · Confrérie Mouridiya · Sénégal</div>
+    <div class="splash-rule"></div>
+    <div class="splash-dots">
+      <div class="splash-dot"></div>
+      <div class="splash-dot"></div>
+      <div class="splash-dot"></div>
+    </div>
+  </div>
+  <div class="splash-footer">Powered by CUDIS</div>
+</div>
+
+<!-- ═══════════════ ONBOARDING ═══════════════ -->
+<div id="onboarding">
+  <div class="ob-slides-wrap">
+    <div class="ob-slides" id="ob-slides">
+
+      <!-- Slide 1 -->
+      <div class="ob-slide">
+        <div class="ob-visual">
+          <div class="ob-card-preview">
+            <div class="ob-card-label">Dahira Al-Mouridiya</div>
+            <div class="ob-card-title">Dakar–Plateau</div>
+            <div class="ob-card-sub">Affilié CUDIS · Sénégal</div>
+            <div class="ob-card-stats">
+              <div class="ob-cs"><div class="ob-cs-v">47</div><div class="ob-cs-l">Membres</div></div>
+              <div class="ob-cs"><div class="ob-cs-v">485k</div><div class="ob-cs-l">Caisse</div></div>
+              <div class="ob-cs"><div class="ob-cs-v">92%</div><div class="ob-cs-l">Cotis.</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="ob-title">Bienvenue sur<br><em>Sunu Dahira</em></div>
+        <div class="ob-desc">La plateforme de gestion numérique officielle pour les dahiras de la Confrérie Mouridiya.</div>
+      </div>
+
+      <!-- Slide 2 -->
+      <div class="ob-slide">
+        <div class="ob-visual" style="flex-direction:column;gap:8px;height:auto;margin-bottom:36px">
+          <div class="ob-members-preview">
+            <div class="ob-m-item">
+              <div class="ob-m-av" style="background:#0D1B2A">FA</div>
+              <div><div class="ob-m-name">Fatou Amar</div><div class="ob-m-role">Commission Finances</div></div>
+              <div class="ob-badge ob-badge-ok">À jour</div>
+            </div>
+            <div class="ob-m-item">
+              <div class="ob-m-av" style="background:#C49A2C">MN</div>
+              <div><div class="ob-m-name">Modou Ndiaye</div><div class="ob-m-role">Organisation</div></div>
+              <div class="ob-badge ob-badge-ok">À jour</div>
+            </div>
+            <div class="ob-m-item">
+              <div class="ob-m-av" style="background:#1A4B7A">AS</div>
+              <div><div class="ob-m-name">Aminata Sow</div><div class="ob-m-role">Commission Sociale</div></div>
+              <div class="ob-badge" style="background:rgba(184,44,44,.08);color:#B82C2C">Retard</div>
+            </div>
+          </div>
+        </div>
+        <div class="ob-title">Gérez votre<br><em>communauté</em></div>
+        <div class="ob-desc">Suivez chaque membre, publiez des annonces et organisez vos événements en toute simplicité.</div>
+      </div>
+
+      <!-- Slide 3 -->
+      <div class="ob-slide">
+        <div class="ob-visual" style="flex-direction:column;gap:8px;height:auto;margin-bottom:36px">
+          <div class="ob-finance-preview">
+            <div class="ob-fin-row">
+              <div class="ob-fin-box"><div class="ob-fin-v" style="color:#1A6B47">485k</div><div class="ob-fin-l">Recettes</div></div>
+              <div class="ob-fin-box"><div class="ob-fin-v" style="color:#B82C2C">143k</div><div class="ob-fin-l">Dépenses</div></div>
+            </div>
+            <div class="ob-fin-bar">
+              <div class="ob-bars">
+                <div class="ob-bar" style="height:34px;background:#0D1B2A;opacity:.4"></div>
+                <div class="ob-bar" style="height:52px;background:#0D1B2A;opacity:.6"></div>
+                <div class="ob-bar" style="height:42px;background:#C49A2C;opacity:.5"></div>
+                <div class="ob-bar" style="height:64px;background:#0D1B2A;opacity:.8"></div>
+                <div class="ob-bar" style="height:48px;background:#C49A2C;opacity:.6"></div>
+                <div class="ob-bar" style="height:38px;background:#0D1B2A;opacity:.5"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ob-title">Finances &<br><em>transparence</em></div>
+        <div class="ob-desc">Suivez les cotisations, gérez la trésorerie et coordonnez la lecture collective du Saint Coran.</div>
+      </div>
+    </div>
+  </div>
+  <div class="ob-dots">
+    <div class="ob-dot active" id="ob-dot-0"></div>
+    <div class="ob-dot" id="ob-dot-1"></div>
+    <div class="ob-dot" id="ob-dot-2"></div>
+  </div>
+  <div class="ob-footer">
+    <button class="ob-btn-next" id="ob-next">
+      <span id="ob-next-label">Suivant</span>
+      <svg id="ob-next-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+    <button class="ob-btn-skip" id="ob-skip" onclick="launchApp()">Passer l'introduction</button>
+  </div>
+</div>
+
+<!-- ═══════════════ APP ═══════════════ -->
+<div id="app" style="display:none">
+
+<div class="toast" id="toast"></div>
+<div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+
+<!-- SIDEBAR -->
+<nav class="sidebar" id="sidebar">
+  <div class="sb-header">
+    <div class="sb-brand-wrap">
+      <div class="sb-seal">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+      </div>
+      <div>
+        <div class="sb-title">Sunu Dahira</div>
+        <div class="sb-sub">CUDIS · Sénégal</div>
+      </div>
+    </div>
+    <button class="sb-close" onclick="closeSidebar()">
+      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
+  </div>
+  <div class="sb-section">Principal</div>
+  <button class="nav-item active" onclick="goPage('dashboard',this)"><span class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span> Tableau de bord</button>
+  <button class="nav-item" onclick="goPage('membres',this)"><span class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span> Membres</button>
+  <div class="sb-section">Gestion</div>
+  <button class="nav-item" onclick="goPage('finances',this)"><span class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg></span> Finances</button>
+  <button class="nav-item" onclick="goPage('cotisations',this)"><span class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg></span> Cotisations</button>
+  <button class="nav-item" onclick="goPage('evenements',this)"><span class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg></span> Événements</button>
+  <button class="nav-item" onclick="goPage('annonces',this)"><span class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/></svg></span> Annonces</button>
+  <div class="sb-section">Spirituel</div>
+  <button class="nav-item" onclick="goPage('coran',this)"><span class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></span> Lecture Coran</button>
+  <div class="sb-footer">
+    <div class="sb-user">
+      <div class="sb-av">MA</div>
+      <div><div class="sb-uname">Moussa Amar</div><div class="sb-urole">Président</div></div>
+    </div>
+  </div>
+</nav>
+
+<main class="main" id="main">
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="tb-left">
+      <div class="hamburger" onclick="openSidebar()"><span></span><span></span><span></span></div>
+      <div class="tb-brand">Sunu Dahira<small id="tb-page">Tableau de bord</small></div>
+    </div>
+    <div class="tb-right">
+      <div class="tb-btn" onclick="goPage('notifications',null)">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+        <div class="notif-badge" id="notif-count">3</div>
+      </div>
+      <div class="tb-av-btn">MA</div>
+    </div>
+  </header>
+
+  <!-- PAGE: DASHBOARD -->
+  <div class="page active" id="page-dashboard">
+    <!-- HERO -->
+    <div class="hero">
+      <div class="hero-pattern"></div>
+      <div class="hero-glow"></div>
+      <div class="hero-content">
+        <div class="hero-kicker">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>
+          Tableau de bord
+        </div>
+        <div class="hero-title">Dahira Al-Mouridiya<br>Dakar–Plateau</div>
+        <div class="hero-sub">Affilié CUDIS · Confrérie Mouridiya · Sénégal</div>
+        <div class="hero-divider"></div>
+        <div class="hero-stats">
+          <div class="h-stat"><div class="val" id="db-members">0</div><div class="lbl">Membres actifs</div></div>
+          <div class="h-stat"><div class="val" id="db-solde">0</div><div class="lbl">Solde FCFA</div></div>
+          <div class="h-stat"><div class="val" id="db-cotis">0<em>%</em></div><div class="lbl">Cotisations</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRIÈRES -->
+    <div class="prayer-card">
+      <div class="prayer-bg"></div>
+      <div class="prayer-header">
+        <div>
+          <div class="prayer-label">Heures de Prières · Dakar</div>
+          <div class="prayer-hijri" id="prayer-hijri">Chargement…</div>
+        </div>
+        <div class="prayer-next">
+          <div class="prayer-next-label">Prochaine prière</div>
+          <div class="prayer-next-name" id="next-prayer-name">—</div>
+          <div class="prayer-next-time" id="next-prayer-time">—</div>
+          <div class="prayer-countdown" id="prayer-countdown">—</div>
+        </div>
+      </div>
+      <div class="prayer-grid" id="prayer-grid"></div>
+    </div>
+
+    <!-- STAT CARDS -->
+    <div class="stat-grid" id="db-stats"></div>
+
+    <!-- QUICK ACTIONS -->
+    <div class="sec-hdr" style="margin-bottom:10px"><h3>Actions rapides</h3></div>
+    <div class="qa-row">
+      <div class="qa-btn" onclick="openModal('modal-transaction')">
+        <div class="qa-ico"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" x2="12" y1="2" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+        <div><div class="qa-lbl">Cotisation</div><div class="qa-sub">Recette / dépense</div></div>
+      </div>
+      <div class="qa-btn" onclick="openModal('modal-membre')">
+        <div class="qa-ico"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/></svg></div>
+        <div><div class="qa-lbl">Membre</div><div class="qa-sub">Ajouter</div></div>
+      </div>
+      <div class="qa-btn" onclick="openModal('modal-evenement')">
+        <div class="qa-ico"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg></div>
+        <div><div class="qa-lbl">Événement</div><div class="qa-sub">Planifier</div></div>
+      </div>
+      <div class="qa-btn" onclick="openModal('modal-annonce')">
+        <div class="qa-ico"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/></svg></div>
+        <div><div class="qa-lbl">Annonce</div><div class="qa-sub">Publier</div></div>
+      </div>
+    </div>
+
+    <!-- CONTENT GRID -->
+    <div class="two-col">
+      <div class="card">
+        <div class="card-hdr"><h4>Membres récents</h4><button class="link" onclick="goPage('membres',null)">Voir tout →</button></div>
+        <div id="db-membres-list"></div>
+      </div>
+      <div class="card">
+        <div class="card-hdr"><h4>Prochains événements</h4><button class="link" onclick="goPage('evenements',null)">Tout →</button></div>
+        <div id="db-events-list"></div>
+      </div>
+    </div>
+    <div class="bottom-row">
+      <div class="card">
+        <div class="card-hdr"><h4>Finances du mois</h4><button class="link" onclick="goPage('finances',null)">Rapport →</button></div>
+        <div class="fin-2col">
+          <div class="fin-box fb-rec"><div class="fb-lbl">Recettes</div><div class="fb-amt" id="db-rec">0</div><div class="fb-sub">FCFA ce mois</div></div>
+          <div class="fin-box fb-dep"><div class="fb-lbl">Dépenses</div><div class="fb-amt" id="db-dep">0</div><div class="fb-sub">FCFA ce mois</div></div>
+        </div>
+        <div class="bar-section">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+            <span class="bc-lbl" style="margin:0">Evolution 6 mois</span>
+            <div style="display:flex;gap:10px;align-items:center">
+              <span style="display:flex;align-items:center;gap:4px;font-size:9px;color:var(--ink-60)"><span style="width:8px;height:8px;border-radius:2px;background:var(--emerald);display:inline-block"></span>Recettes</span>
+              <span style="display:flex;align-items:center;gap:4px;font-size:9px;color:var(--ink-60)"><span style="width:8px;height:8px;border-radius:2px;background:var(--crimson);display:inline-block"></span>Depenses</span>
+            </div>
+          </div>
+          <div id="db-bar-chart"></div>
+        </div>
+        <div style="padding:0 20px 16px">
+          <div style="font-size:11px;color:var(--ink-40);margin-bottom:10px">Repartition des depenses</div>
+          <div id="db-donut-chart"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-hdr"><h4>Cotisations par commission</h4><button class="link" onclick="goPage('cotisations',null)">Détail →</button></div>
+        <div id="db-progress"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE: MEMBRES -->
+  <div class="page" id="page-membres">
+    <div class="page-hdr"><h2>Membres</h2><p id="membres-count">0 membres enregistrés</p></div>
+    <div class="search-box"><span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></span><input type="text" placeholder="Rechercher un membre…" oninput="filterMembres(this.value)" id="search-membres"></div>
+    <div class="filter-tabs" id="ftabs-membres">
+      <div class="ftab active" onclick="setMFilter('tous',this)">Tous</div>
+      <div class="ftab" onclick="setMFilter('actif',this)">Actifs</div>
+      <div class="ftab" onclick="setMFilter('sympathisant',this)">Sympathisants</div>
+      <div class="ftab" onclick="setMFilter('retard',this)">En retard</div>
+    </div>
+    <div id="membres-list"></div>
+    <button class="fab" id="fab-membres" onclick="openModal('modal-membre')" style="display:flex">+</button>
+  </div>
+
+  <!-- PAGE: FINANCES -->
+  <div class="page" id="page-finances">
+    <div class="page-hdr"><h2>Finances</h2><p>Recettes et dépenses du dahira</p></div>
+    <div class="stat-grid" id="fin-stats" style="margin-bottom:16px"></div>
+    <div class="filter-tabs">
+      <div class="ftab active" onclick="setTFilter('tous',this)">Toutes</div>
+      <div class="ftab" onclick="setTFilter('recette',this)">Recettes</div>
+      <div class="ftab" onclick="setTFilter('depense',this)">Dépenses</div>
+    </div>
+    <div class="card"><div id="transactions-list"></div></div>
+    <button class="fab" id="fab-fin" onclick="openModal('modal-transaction')" style="display:flex">+</button>
+  </div>
+
+  <!-- PAGE: COTISATIONS -->
+  <div class="page" id="page-cotisations">
+    <div class="page-hdr"><h2>Cotisations</h2><p>Suivi des cotisations par membre</p></div>
+    <div class="card"><div class="card-hdr"><h4>Par commission</h4></div><div id="cotis-progress"></div></div>
+    <div class="card"><div class="card-hdr"><h4>Statut des membres</h4></div><div id="cotis-membres"></div></div>
+  </div>
+
+  <!-- PAGE: ÉVÉNEMENTS -->
+  <div class="page" id="page-evenements">
+    <div class="page-hdr"><h2>Événements</h2><p>Calendrier des activités</p></div>
+    <div class="filter-tabs">
+      <div class="ftab active" onclick="setEvFilter('tous',this)">Tous</div>
+      <div class="ftab" onclick="setEvFilter('Réunion',this)">Réunions</div>
+      <div class="ftab" onclick="setEvFilter('Spirituel',this)">Spirituels</div>
+      <div class="ftab" onclick="setEvFilter('Social',this)">Sociaux</div>
+    </div>
+    <div id="events-list"></div>
+    <button class="fab" id="fab-ev" onclick="openModal('modal-evenement')" style="display:flex">+</button>
+  </div>
+
+  <!-- PAGE: ANNONCES -->
+  <div class="page" id="page-annonces">
+    <div class="page-hdr"><h2>Annonces</h2><p>Communiqués du dahira</p></div>
+    <div class="card"><div id="annonces-list"></div></div>
+    <button class="fab" id="fab-ann" onclick="openModal('modal-annonce')" style="display:flex">+</button>
+  </div>
+
+  <!-- PAGE: CORAN -->
+  <div class="page" id="page-coran">
+    <div class="page-hdr"><h2>Lecture Coran</h2><p>Session collective — choisissez votre Juz'</p></div>
+    <div class="card" style="margin-bottom:16px">
+      <div class="card-hdr"><h4>Progression de la session</h4></div>
+      <div style="padding:16px 20px">
+        <div class="prog-track" style="height:6px;margin-bottom:8px"><div class="prog-fill" id="coran-prog" style="width:0%"></div></div>
+        <div style="display:flex;justify-content:space-between">
+          <span style="font-size:11px;color:var(--ink-40)" id="coran-stat">0 / 30 Juz' complétés</span>
+          <span style="font-size:11px;color:var(--ink);font-weight:700" id="coran-pct">0%</span>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-hdr"><h4>30 Juz' du Saint Coran</h4><span style="font-size:11px;color:var(--ink-40)">Touchez pour réserver</span></div>
+      <div class="hizb-grid" id="hizb-grid"></div>
+      <div style="padding:12px 16px;border-top:1px solid var(--ink-06);display:flex;gap:12px;flex-wrap:wrap">
+        <div style="display:flex;align-items:center;gap:6px"><div style="width:12px;height:12px;border-radius:3px;background:var(--ink)"></div><span style="font-size:11px;color:var(--ink-40)">Réservé par moi</span></div>
+        <div style="display:flex;align-items:center;gap:6px"><div style="width:12px;height:12px;border-radius:3px;background:var(--emerald-bg);border:1px solid rgba(26,107,71,.25)"></div><span style="font-size:11px;color:var(--ink-40)">Complété</span></div>
+        <div style="display:flex;align-items:center;gap:6px"><div style="width:12px;height:12px;border-radius:3px;background:var(--canvas);border:1px solid var(--ink-12)"></div><span style="font-size:11px;color:var(--ink-40)">Libre</span></div>
+        <div style="display:flex;align-items:center;gap:6px"><div style="width:12px;height:12px;border-radius:3px;background:var(--paper-2);border:1px solid var(--ink-06)"></div><span style="font-size:11px;color:var(--ink-40)">Pris</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE: NOTIFICATIONS -->
+  <div class="page" id="page-notifications">
+    <div class="page-hdr"><h2>Notifications</h2></div>
+    <div class="card"><div id="notif-list"></div></div>
+  </div>
+</main>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+  <div class="bn-item active" id="bn-dashboard" onclick="goPage('dashboard',null);setBN('bn-dashboard')">
+    <div class="bn-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+    <div class="bn-lbl">Accueil</div>
+  </div>
+  <div class="bn-item" id="bn-membres" onclick="goPage('membres',null);setBN('bn-membres')">
+    <div class="bn-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+    <div class="bn-lbl">Membres</div>
+  </div>
+  <div class="bn-add" onclick="openContextAdd()">
+    <div class="bn-add-circle">+</div>
+    <span>Ajouter</span>
+  </div>
+  <div class="bn-item" id="bn-finances" onclick="goPage('finances',null);setBN('bn-finances')">
+    <div class="bn-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg></div>
+    <div class="bn-lbl">Finances</div>
+  </div>
+  <div class="bn-item" id="bn-evenements" onclick="goPage('evenements',null);setBN('bn-evenements')">
+    <div class="bn-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg></div>
+    <div class="bn-lbl">Agenda</div>
+  </div>
+</nav>
+
+<!-- MODALS -->
+<div class="modal-bg" id="modal-membre">
+  <div class="modal">
+    <div class="modal-hdr"><h3>Ajouter un membre</h3><button class="modal-close" onclick="closeModal('modal-membre')"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+    <div class="form-row"><div class="form-group"><label>Prénom</label><input type="text" id="m-prenom" placeholder="Fatou"></div><div class="form-group"><label>Nom</label><input type="text" id="m-nom" placeholder="Amar"></div></div>
+    <div class="form-group"><label>Téléphone</label><input type="tel" id="m-tel" placeholder="+221 77 000 00 00"></div>
+    <div class="form-group"><label>Email (optionnel)</label><input type="email" id="m-email" placeholder="fatou@example.com"></div>
+    <div class="form-row">
+      <div class="form-group"><label>Statut</label><select id="m-statut"><option value="actif">Membre actif</option><option value="sympathisant">Sympathisant</option><option value="diaspora">Diaspora</option></select></div>
+      <div class="form-group"><label>Commission</label><select id="m-commission"><option value="Finances">Finances</option><option value="Organisation">Organisation</option><option value="Communication">Communication</option><option value="Sociale">Sociale / RH</option><option value="Culturelle">Culturelle</option></select></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Cotisation mensuelle (FCFA)</label><input type="number" id="m-cotis" placeholder="15000" value="15000"></div>
+      <div class="form-group"><label>Date d'adhésion</label><input type="date" id="m-date"></div>
+    </div>
+    <button class="btn-primary" onclick="saveMembre()">Enregistrer le membre</button>
+  </div>
+</div>
+
+<div class="modal-bg" id="modal-transaction">
+  <div class="modal">
+    <div class="modal-hdr"><h3>Enregistrer une transaction</h3><button class="modal-close" onclick="closeModal('modal-transaction')"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+    <div class="form-group"><label>Type</label><select id="t-type"><option value="recette">Recette (entrée)</option><option value="depense">Dépense (sortie)</option></select></div>
+    <div class="form-group"><label>Description</label><input type="text" id="t-desc" placeholder="Cotisations mensuelles…"></div>
+    <div class="form-row"><div class="form-group"><label>Montant (FCFA)</label><input type="number" id="t-montant" placeholder="15000"></div><div class="form-group"><label>Date</label><input type="date" id="t-date"></div></div>
+    <div class="form-group"><label>Catégorie</label><select id="t-cat"><option>Cotisations</option><option>Dons / Zakat</option><option>Activités</option><option>Charges / Loyer</option><option>Matériel</option><option>Autre</option></select></div>
+    <div class="form-group"><label>Note (optionnel)</label><textarea id="t-note" placeholder="Remarques…"></textarea></div>
+    <button class="btn-primary" onclick="saveTransaction()">Enregistrer la transaction</button>
+  </div>
+</div>
+
+<div class="modal-bg" id="modal-evenement">
+  <div class="modal">
+    <div class="modal-hdr"><h3>Créer un événement</h3><button class="modal-close" onclick="closeModal('modal-evenement')"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+    <div class="form-group"><label>Titre</label><input type="text" id="ev-titre" placeholder="Séance hebdomadaire…"></div>
+    <div class="form-row"><div class="form-group"><label>Date</label><input type="date" id="ev-date"></div><div class="form-group"><label>Heure</label><input type="time" id="ev-heure" value="20:00"></div></div>
+    <div class="form-group"><label>Lieu</label><input type="text" id="ev-lieu" placeholder="Siège du dahira…"></div>
+    <div class="form-group"><label>Type</label><select id="ev-type"><option value="Réunion">Réunion</option><option value="Spirituel">Spirituel</option><option value="Social">Social</option></select></div>
+    <div class="form-group"><label>Description</label><textarea id="ev-desc" placeholder="Détails de l'événement…"></textarea></div>
+    <button class="btn-primary" onclick="saveEvenement()">Créer l'événement</button>
+  </div>
+</div>
+
+<div class="modal-bg" id="modal-annonce">
+  <div class="modal">
+    <div class="modal-hdr"><h3>Publier une annonce</h3><button class="modal-close" onclick="closeModal('modal-annonce')"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+    <div class="form-group"><label>Titre</label><input type="text" id="an-titre" placeholder="Information importante…"></div>
+    <div class="form-group"><label>Message</label><textarea id="an-body" placeholder="Chers membres du dahira…" style="min-height:120px"></textarea></div>
+    <div class="form-group"><label>Importance</label><select id="an-importance"><option value="normale">Normale</option><option value="urgente">Urgente</option></select></div>
+    <button class="btn-primary" onclick="saveAnnonce()">Publier l'annonce</button>
+  </div>
+</div>
+
+<!-- DETAIL: MEMBRE -->
+<div class="detail-modal" id="detail-membre">
+  <div class="detail-panel">
+    <div class="modal-hdr"><span></span><button class="modal-close" onclick="closeDetail('detail-membre')"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+    <div class="detail-av" id="dm-av"></div>
+    <div class="detail-name" id="dm-name"></div>
+    <div class="detail-role" id="dm-role"></div>
+    <div class="detail-info">
+      <div class="di-box"><div class="di-lbl">Téléphone</div><div class="di-val" id="dm-tel"></div></div>
+      <div class="di-box"><div class="di-lbl">Statut</div><div class="di-val" id="dm-statut"></div></div>
+      <div class="di-box"><div class="di-lbl">Commission</div><div class="di-val" id="dm-commission"></div></div>
+      <div class="di-box"><div class="di-lbl">Cotisation</div><div class="di-val" id="dm-cotis"></div></div>
+      <div class="di-box"><div class="di-lbl">Adhésion</div><div class="di-val" id="dm-date"></div></div>
+      <div class="di-box"><div class="di-lbl">Email</div><div class="di-val" id="dm-email" style="font-size:12px"></div></div>
+    </div>
+    <div class="detail-actions">
+      <button class="btn-secondary" onclick="markCotisOk()">✓ Cotisation payée</button>
+      <button class="btn-danger" onclick="deleteMembre()">Supprimer</button>
+    </div>
+  </div>
+</div>
+
+<!-- DETAIL: COTISATIONS -->
+<div class="detail-modal" id="detail-cotis">
+  <div class="detail-panel" style="padding:0;border-radius:20px 20px 0 0;overflow:hidden">
+    <div class="cotis-header">
+      <button onclick="closeDetail('detail-cotis')" style="position:absolute;top:16px;right:16px;background:rgba(255,255,255,.1);border:none;width:30px;height:30px;border-radius:50%;cursor:pointer;color:rgba(255,255,255,.6);display:flex;align-items:center;justify-content:center">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+      <div class="detail-av" id="cd-av" style="width:60px;height:60px;font-size:20px;margin-bottom:10px"></div>
+      <div style="font-family:var(--font-display);font-size:20px;color:white" id="cd-name"></div>
+      <div style="font-size:12px;color:rgba(255,255,255,.4);margin-top:4px" id="cd-sub"></div>
+    </div>
+    <div class="cotis-summary" style="background:white">
+      <div class="cs-box"><div class="cs-num" id="cd-paid" style="color:var(--emerald)">0</div><div class="cs-lbl">Payés</div></div>
+      <div class="cs-box"><div class="cs-num" id="cd-due" style="color:var(--crimson)">0</div><div class="cs-lbl">En retard</div></div>
+      <div class="cs-box"><div class="cs-num" id="cd-total-m" style="color:var(--ink)">0</div><div class="cs-lbl">Total dû</div></div>
+    </div>
+    <div class="cd-year-nav">
+      <button class="cd-yr-btn" onclick="changeCotisYear(-1)"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
+      <span class="cd-year" id="cd-year">2025</span>
+      <button class="cd-yr-btn" onclick="changeCotisYear(1)"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button>
+    </div>
+    <div class="cd-months" id="cd-months-grid" style="background:white"></div>
+    <div class="cd-total-bar">
+      <span class="cd-total-label">Total collecté cette année</span>
+      <span class="cd-total-val" id="cd-year-total">0 FCFA</span>
+    </div>
+    <div style="padding:14px 18px 24px;background:white">
+      <button class="btn-primary" onclick="payAllDue()">Tout régler (mois dus)</button>
+    </div>
+  </div>
+</div>
+
+<!-- DETAIL: ÉVÉNEMENT -->
+<div class="detail-modal" id="detail-evenement">
+  <div class="detail-panel" style="padding:0;border-radius:20px 20px 0 0;overflow:hidden">
+    <div class="dev-banner"><div class="dev-banner-pattern"></div></div>
+    <div style="padding:22px 22px 32px">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:16px">
+        <div>
+          <div style="font-size:9.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-40);font-weight:600;margin-bottom:6px" id="dev-type-label"></div>
+          <div style="font-family:var(--font-display);font-size:22px;color:var(--ink)" id="dev-title"></div>
+        </div>
+        <button class="modal-close" onclick="closeDetail('detail-evenement')"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+      </div>
+      <div class="detail-info">
+        <div class="di-box"><div class="di-lbl">Date</div><div class="di-val" id="dev-date"></div></div>
+        <div class="di-box"><div class="di-lbl">Heure</div><div class="di-val" id="dev-heure"></div></div>
+        <div class="di-box" style="grid-column:span 2"><div class="di-lbl">Lieu</div><div class="di-val" id="dev-lieu"></div></div>
+      </div>
+      <div style="background:var(--canvas);border-radius:var(--r-md);padding:14px;margin:14px 0">
+        <div style="font-size:13px;color:var(--ink-80);line-height:1.6" id="dev-desc"></div>
+      </div>
+      <button class="btn-danger" style="width:100%" onclick="deleteEvenement()">Supprimer l'événement</button>
+    </div>
+  </div>
+</div>
+
+</div><!-- /app -->
+
+<script>
+/* ══════════ ONBOARDING ══════════ */
+let obCurrent = 0;
+const OB_TOTAL = 3;
+
+function obGoTo(idx){
+  obCurrent = idx;
+  document.getElementById('ob-slides').style.transform = `translateX(-${idx*100}%)`;
+  for(let i=0;i<OB_TOTAL;i++){
+    const d = document.getElementById('ob-dot-'+i);
+    if(d) d.classList.toggle('active', i===idx);
+  }
+  const isLast = idx === OB_TOTAL-1;
+  document.getElementById('ob-next-label').textContent = isLast ? 'Commencer' : 'Suivant';
+  const icon = document.getElementById('ob-next-icon');
+  icon.innerHTML = isLast
+    ? '<polyline points="20 6 9 17 4 12"/>'
+    : '<polyline points="9 18 15 12 9 6"/>';
+  document.getElementById('ob-skip').style.display = isLast ? 'none' : 'block';
+}
+
+document.getElementById('ob-next').addEventListener('click', function(){
+  if(obCurrent < OB_TOTAL-1) obGoTo(obCurrent+1);
+  else launchApp();
+});
+
+let obTouchX = null;
+const obSlides = document.getElementById('ob-slides');
+obSlides.addEventListener('touchstart', e => { obTouchX = e.touches[0].clientX; }, {passive:true});
+obSlides.addEventListener('touchend', e => {
+  if(obTouchX === null) return;
+  const dx = e.changedTouches[0].clientX - obTouchX;
+  if(Math.abs(dx) > 50){
+    if(dx < 0 && obCurrent < OB_TOTAL-1) obGoTo(obCurrent+1);
+    else if(dx > 0 && obCurrent > 0) obGoTo(obCurrent-1);
+  }
+  obTouchX = null;
+}, {passive:true});
+
+function launchApp(){
+  const ob = document.getElementById('onboarding');
+  ob.style.opacity = '0';
+  ob.style.transition = 'opacity .35s ease';
+  setTimeout(() => { ob.style.display = 'none'; }, 350);
+  document.getElementById('app').style.display = 'block';
+  initData(); renderDashboard(); updateNotifBadge(); initPrayers();
+}
+
+/* ══════════ SPLASH ══════════ */
+window.addEventListener('load', function(){
+  setTimeout(function(){
+    const splash = document.getElementById('splash');
+    splash.classList.add('hide');
+    setTimeout(function(){
+      splash.style.display = 'none';
+      const ob = document.getElementById('onboarding');
+      ob.classList.add('visible');
+      ob.style.opacity = '0';
+      ob.style.transition = 'opacity .4s ease';
+      setTimeout(() => { ob.style.opacity = '1'; }, 30);
+    }, 700);
+  }, 2800);
+});
+
+/* ══════════ DATA ══════════ */
+const KEYS = {
+  membres:'sd_membres', transactions:'sd_transactions',
+  evenements:'sd_evenements', annonces:'sd_annonces',
+  coran:'sd_coran', notifs:'sd_notifs'
+};
+function load(k){ try{ return JSON.parse(localStorage.getItem(k)||'null')||[]; }catch{ return []; } }
+function save(k,v){ localStorage.setItem(k, JSON.stringify(v)); }
+
+function initData(){
+  // Toujours réinitialiser les données de démo pour un rendu vivant
+  save(KEYS.membres,[
+    {id:1,prenom:'Moussa',nom:'Amar',tel:'+221 77 812 34 56',email:'moussa.amar@gmail.com',statut:'actif',commission:'Finances',cotis:20000,date:'2023-01-10',cotisOk:true},
+    {id:2,prenom:'Fatou',nom:'Diop',tel:'+221 78 923 45 67',email:'fatou.diop@yahoo.fr',statut:'actif',commission:'Finances',cotis:20000,date:'2023-02-14',cotisOk:true},
+    {id:3,prenom:'Ousmane',nom:'Ndiaye',tel:'+221 76 734 56 78',email:'',statut:'actif',commission:'Organisation',cotis:15000,date:'2023-03-01',cotisOk:true},
+    {id:4,prenom:'Awa',nom:'Fall',tel:'+221 77 645 67 89',email:'awa.fall@gmail.com',statut:'actif',commission:'Organisation',cotis:15000,date:'2023-04-20',cotisOk:false},
+    {id:5,prenom:'Ibrahima',nom:'Mbaye',tel:'+221 70 556 78 90',email:'',statut:'actif',commission:'Communication',cotis:15000,date:'2023-05-05',cotisOk:true},
+    {id:6,prenom:'Aminata',nom:'Sow',tel:'+221 76 467 89 01',email:'aminata.sow@outlook.com',statut:'actif',commission:'Communication',cotis:15000,date:'2023-06-12',cotisOk:false},
+    {id:7,prenom:'Serigne',nom:'Touba Ba',tel:'+221 77 378 90 12',email:'',statut:'actif',commission:'Sociale',cotis:15000,date:'2023-07-18',cotisOk:true},
+    {id:8,prenom:'Marème',nom:'Diallo',tel:'+221 78 289 01 23',email:'mareme@gmail.com',statut:'actif',commission:'Sociale',cotis:15000,date:'2023-08-03',cotisOk:true},
+    {id:9,prenom:'Pape',nom:'Gueye',tel:'+221 76 190 12 34',email:'',statut:'actif',commission:'Sociale',cotis:15000,date:'2023-09-25',cotisOk:false},
+    {id:10,prenom:'Ndéye',nom:'Sarr',tel:'+221 77 201 23 45',email:'ndeye.sarr@gmail.com',statut:'actif',commission:'Culturelle',cotis:10000,date:'2023-10-11',cotisOk:true},
+    {id:11,prenom:'Babacar',nom:'Thiam',tel:'+221 78 312 34 56',email:'',statut:'actif',commission:'Culturelle',cotis:10000,date:'2023-11-07',cotisOk:true},
+    {id:12,prenom:'Rokhaya',nom:'Cissé',tel:'+221 70 423 45 67',email:'rokhaya.cisse@yahoo.fr',statut:'sympathisant',commission:'Culturelle',cotis:5000,date:'2024-01-15',cotisOk:true},
+    {id:13,prenom:'Malick',nom:'Diouf',tel:'+221 77 534 56 78',email:'',statut:'sympathisant',commission:'Organisation',cotis:5000,date:'2024-02-20',cotisOk:false},
+    {id:14,prenom:'Sokhna',nom:'Lo',tel:'+221 76 645 67 89',email:'sokhna.lo@gmail.com',statut:'actif',commission:'Finances',cotis:20000,date:'2024-03-01',cotisOk:true},
+    {id:15,prenom:'Cheikh',nom:'Wade',tel:'+221 78 756 78 90',email:'',statut:'diaspora',commission:'Communication',cotis:25000,date:'2024-04-10',cotisOk:true},
+  ]);
+
+  const now = new Date();
+  function mois(offset){
+    const d = new Date(now.getFullYear(), now.getMonth()+offset, 1);
+    return d.toISOString().slice(0,7);
+  }
+  function jour(m, j){ return m+'-'+String(j).padStart(2,'0'); }
+  const cm = mois(0), pm = mois(-1), ppm = mois(-2), pppm = mois(-3);
+
+  save(KEYS.transactions,[
+    // Mois en cours
+    {id:1, type:'recette', desc:'Cotisations membres — '+cm, montant:285000, date:jour(cm,2),  cat:'Cotisations', note:'15 membres à jour'},
+    {id:2, type:'recette', desc:'Don de bienfaisance — Serigne Touba Ba', montant:150000, date:jour(cm,4),  cat:'Dons / Zakat', note:'Don exceptionnel'},
+    {id:3, type:'depense', desc:'Location salle réunion mensuelle', montant:45000,  date:jour(cm,5),  cat:'Charges / Loyer', note:'Salle CUDIS Dakar'},
+    {id:4, type:'recette', desc:'Collecte solidarité — familles nécessiteuses', montant:95000,  date:jour(cm,8),  cat:'Activités', note:''},
+    {id:5, type:'depense', desc:'Matériel sonorisation khassaïdes', montant:32000,  date:jour(cm,10), cat:'Matériel', note:'Location sono + micro'},
+    {id:6, type:'depense', desc:'Impression flyers Gamou 2025', montant:18500,  date:jour(cm,12), cat:'Communication', note:'500 exemplaires'},
+    {id:7, type:'recette', desc:'Cotisations complémentaires', montant:75000,  date:jour(cm,15), cat:'Cotisations', note:'Rattrapage mois précédents'},
+    // Mois précédent
+    {id:8, type:'recette', desc:'Cotisations membres — '+pm, montant:265000, date:jour(pm,3),  cat:'Cotisations', note:''},
+    {id:9, type:'recette', desc:'Zakat el fitr collectée', montant:120000, date:jour(pm,7),  cat:'Dons / Zakat', note:'Ramadan'},
+    {id:10,type:'depense', desc:'Repas rupture du jeûne — iftar collectif', montant:85000, date:jour(pm,10), cat:'Activités', note:'80 personnes'},
+    {id:11,type:'recette', desc:'Don diaspora — Cheikh Wade (France)', montant:200000, date:jour(pm,14), cat:'Dons / Zakat', note:'Virement Western Union'},
+    {id:12,type:'depense', desc:'Aide famille Ndiaye — décès père', montant:75000, date:jour(pm,18), cat:'Sociale / RH', note:'Soutien solidarité'},
+    {id:13,type:'depense', desc:'Fournitures bureau secrétariat', montant:12500, date:jour(pm,22), cat:'Matériel', note:'Cahiers, stylos, classeurs'},
+    // 2 mois avant
+    {id:14,type:'recette', desc:'Cotisations membres — '+ppm, montant:250000, date:jour(ppm,2), cat:'Cotisations', note:''},
+    {id:15,type:'recette', desc:'Vente livres islamiques', montant:45000, date:jour(ppm,9), cat:'Activités', note:'Bénéfice librairie'},
+    {id:16,type:'depense', desc:'Déplacement délégation Touba', montant:95000, date:jour(ppm,15), cat:'Transport', note:'Pèlerinage mensuel'},
+    {id:17,type:'recette', desc:'Tombola annuelle dahira', montant:320000, date:jour(ppm,20), cat:'Activités', note:'1er prix: 100k FCFA'},
+    {id:18,type:'depense', desc:'Réparation climatiseur salle', montant:65000, date:jour(ppm,25), cat:'Matériel', note:'Technicien + pièces'},
+    // 3 mois avant
+    {id:19,type:'recette', desc:'Cotisations membres — '+pppm, montant:240000, date:jour(pppm,3), cat:'Cotisations', note:''},
+    {id:20,type:'depense', desc:'Renouvellement bail local dahira', montant:180000, date:jour(pppm,5), cat:'Charges / Loyer', note:'3 mois avance'},
+  ]);
+
+  // Cotisations mensuelles individuelles pour 12 mois glissants
+  const membres_ids = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15];
+  membres_ids.forEach(mid => {
+    const cotis = {};
+    const m = [1,2,3,4,5,6,7,8,9,10,11,12,14].find(x=>x===mid) ? 20000 : 15000;
+    // Simuler des paiements réalistes sur les 12 derniers mois
+    for(let i=11; i>=0; i--){
+      const d = new Date(now.getFullYear(), now.getMonth()-i, 1);
+      const key = d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+      // Membres actifs paient régulièrement, quelques retards
+      const payProba = [1,2,5,7,8,10,11,12,14,15].includes(mid) ? 0.9 : 0.65;
+      if(i > 0 && Math.random() < payProba) cotis[key] = 'paid';
+      else if(i === 0 && [1,2,3,5,7,8,10,11,12,14,15].includes(mid)) cotis[key] = 'paid';
+    }
+    localStorage.setItem('sd_cotis_'+mid, JSON.stringify(cotis));
+  });
+
+  const d = new Date();
+  function fd(o){ const x=new Date(d); x.setDate(d.getDate()+o); return x.toISOString().slice(0,10); }
+  function fp(o){ const x=new Date(d); x.setDate(d.getDate()-o); return x.toISOString().slice(0,10); }
+
+  save(KEYS.evenements,[
+    {id:1, titre:'Séance hebdomadaire — Khassaïdes', date:fd(3),  heure:'20:30', lieu:'Siège du dahira, Dakar-Plateau', type:'Réunion',   desc:'Séance ordinaire du vendredi. Récitation de khassidas, lecture du Coran, et zikr collectif. Tous les membres sont conviés.'},
+    {id:2, titre:'Lecture collective du Saint Coran', date:fd(5),  heure:'08:00', lieu:'Mosquée Omarienne, Dakar',        type:'Spirituel', desc:'Session de lecture collective du Coran en préparation du Magal. Chaque membre prend en charge un Juz\'. Présence obligatoire pour les membres actifs.'},
+    {id:3, titre:'Visite solidarité — famille Ndiaye', date:fd(7),  heure:'16:00', lieu:'HLM Grand Yoff, Dakar',           type:'Social',    desc:'Visite de condoléances et remise de l\'aide financière de la commission sociale à la famille Ndiaye suite au décès du père.'},
+    {id:4, titre:'Réunion commission finances',        date:fd(9),  heure:'19:00', lieu:'Siège du dahira',                 type:'Réunion',   desc:'Revue des comptes du trimestre, préparation du rapport financier annuel et vote du budget prévisionnel 2025-2026.'},
+    {id:5, titre:'Collecte de fonds — Gamou 2025',     date:fd(14), heure:'14:00', lieu:'Salle polyvalente Sicap',         type:'Social',    desc:'Grande collecte annuelle pour financer le déplacement au Gamou de Tivaouane. Objectif : 2 500 000 FCFA. Tombola et vente de produits.'},
+    {id:6, titre:'Cérémonie Maouloud',                date:fd(18), heure:'21:00', lieu:'Grande mosquée de Dakar',         type:'Spirituel', desc:'Célébration de la naissance du Prophète Muhammad (PSL). Conférence islamique, chants religieux et distribution de repas aux nécessiteux.'},
+    {id:7, titre:'Assemblée Générale ordinaire',       date:fd(22), heure:'18:00', lieu:'Grande salle CUDIS, Dakar',       type:'Réunion',   desc:'AG annuelle obligatoire. Présentation du bilan moral et financier, élection du nouveau bureau, vote du budget 2026. Quorum requis : 2/3 des membres.'},
+    {id:8, titre:'Journée portes ouvertes dahira',     date:fd(30), heure:'10:00', lieu:'Siège du dahira',                 type:'Social',    desc:'Journée de présentation du dahira aux nouveaux sympathisants. Visite des locaux, rencontre avec le bureau, inscription des nouveaux membres.'},
+    // Événements passés
+    {id:9, titre:'Iftar collectif — Ramadan 1446',    date:fp(8),  heure:'19:45', lieu:'Siège du dahira',                 type:'Social',    desc:'Rupture du jeûne collective organisée par la commission sociale. 80 personnes présentes dont familles démunies du quartier.'},
+    {id:10,titre:'Magal de Touba — délégation',       date:fp(15), heure:'06:00', lieu:'Touba, Sénégal',                  type:'Spirituel', desc:'Pèlerinage annuel au Magal de Touba. Départ en bus depuis le siège du dahira. 25 membres ont participé.'},
+  ]);
+
+  const today = new Date().toISOString().slice(0,10);
+  save(KEYS.annonces,[
+    {id:1, titre:'Résultats Assemblée Générale 2024', body:'Le bureau élu lors de la dernière AG est confirmé pour un mandat de 2 ans. Moussa Amar reconduit à la présidence avec 87% des voix. Félicitations à tous les élus. Le procès-verbal sera distribué aux membres la semaine prochaine.', auteur:'Moussa Amar', date:fp(3), importance:'normale'},
+    {id:2, titre:'URGENT — Collecte solidarité famille Ndiaye', body:'Suite au décès du père de notre frère Pape Ndiaye, le dahira organise une collecte d\'urgence. Chaque membre est invité à contribuer selon ses moyens. Les fonds seront remis à la famille vendredi prochain lors de la séance. Que Dieu ait son âme en paix.', auteur:'Moussa Amar', date:fp(6), importance:'urgente'},
+    {id:3, titre:'Rappel cotisations — mois en cours', body:'Nous rappelons à tous les membres que les cotisations du mois doivent être réglées avant le 20. Les membres en retard de plus de 2 mois seront contactés individuellement par la commission finances. Merci pour votre ponctualité qui permet au dahira de fonctionner correctement.', auteur:'Fatou Diop', date:fp(10), importance:'urgente'},
+    {id:4, titre:'Nouveau local — déménagement prévu', body:'Le bureau annonce que le dahira a trouvé un nouveau local plus spacieux à la Médina. Le déménagement est prévu pour le mois prochain. Une journée de travail communautaire sera organisée pour l\'aménagement. Votre aide sera la bienvenue.', auteur:'Ousmane Ndiaye', date:fp(18), importance:'normale'},
+    {id:5, titre:'Bienvenue à nos nouveaux membres', body:'Le dahira Al-Mouridiya Dakar-Plateau accueille avec joie Sokhna Lo et Cheikh Wade qui rejoignent notre communauté. Que leur adhésion soit une bénédiction pour tous. N\'hésitez pas à les accueillir chaleureusement lors de la prochaine séance.', auteur:'Moussa Amar', date:fp(25), importance:'normale'},
+    {id:6, titre:'Rapport financier — 1er trimestre 2025', body:'Le bilan financier du premier trimestre est disponible. Recettes totales : 1 180 000 FCFA. Dépenses : 603 000 FCFA. Solde : 577 000 FCFA. Une copie complète sera remise aux membres lors de la prochaine réunion de la commission finances.', auteur:'Fatou Diop', date:fp(35), importance:'normale'},
+  ]);
+
+  const hizbs = Array.from({length:30},(_,i)=>({id:i+1,status:'free',user:''}));
+  const assignments = [
+    {id:1,s:'done',u:'Moussa A.'},{id:2,s:'done',u:'Fatou D.'},{id:3,s:'done',u:'Ousmane N.'},
+    {id:4,s:'done',u:'Ibrahima M.'},{id:5,s:'done',u:'Marème D.'},{id:6,s:'done',u:'Serigne T.'},
+    {id:7,s:'done',u:'Ndéye S.'},{id:8,s:'done',u:'Babacar T.'},{id:9,s:'done',u:'Rokhaya C.'},
+    {id:10,s:'done',u:'Sokhna L.'},{id:11,s:'mine',u:'Moi'},{id:12,s:'taken',u:'Cheikh W.'},
+    {id:13,s:'taken',u:'Awa F.'},{id:14,s:'taken',u:'Aminata S.'},{id:15,s:'taken',u:'Pape G.'},
+    {id:16,s:'taken',u:'Malick D.'},{id:17,s:'taken',u:'Fatou D.'},
+  ];
+  assignments.forEach(a => {
+    const h = hizbs.find(x=>x.id===a.id);
+    if(h){ h.status=a.s; h.user=a.u; }
+  });
+  save(KEYS.coran, hizbs);
+
+  save(KEYS.notifs,[
+    {id:1, text:'Fatou Diop a payé sa cotisation de mars (20 000 FCFA)', time:'Il y a 15 min', read:false},
+    {id:2, text:'Cheikh Wade a versé un don de 200 000 FCFA depuis la France', time:'Il y a 1h', read:false},
+    {id:3, text:'Nouveau membre : Sokhna Lo a rejoint le dahira', time:'Il y a 3h', read:false},
+    {id:4, text:'Rappel : Assemblée Générale dans 22 jours', time:'Il y a 5h', read:false},
+    {id:5, text:'Awa Fall est en retard de 2 mois de cotisation', time:'Hier à 09:00', read:false},
+    {id:6, text:'Pape Gueye est en retard de 3 mois de cotisation', time:'Hier à 09:00', read:false},
+    {id:7, text:'Collecte solidarité Ndiaye : objectif 75 000 FCFA atteint', time:'Il y a 2 jours', read:true},
+    {id:8, text:'Séance du vendredi confirmée — 18 membres présents', time:'Il y a 4 jours', read:true},
+    {id:9, text:'Rapport financier T1 2025 validé par la commission', time:'Il y a 1 semaine', read:true},
+    {id:10,text:'Ibrahima Mbaye a complété le Juz\' 4 du Coran', time:'Il y a 1 semaine', read:true},
+  ]);
+}
+
+/* ══════════ NAVIGATION ══════════ */
+let currentPage = 'dashboard', mFilter = 'tous', tFilter = 'tous', evFilter = 'tous';
+let selectedMembreId = null, selectedEvId = null;
+const pageTitles = {
+  dashboard:'Tableau de bord', membres:'Membres', finances:'Finances',
+  cotisations:'Cotisations', evenements:'Événements', annonces:'Annonces',
+  coran:'Lecture Coran', notifications:'Notifications'
+};
+
+function goPage(name, navEl){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  currentPage = name;
+  document.getElementById('tb-page').textContent = pageTitles[name]||name;
+  if(navEl){
+    document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+    navEl.classList.add('active');
+  }
+  closeSidebar();
+  renderPage(name);
+}
+function renderPage(n){
+  const map = {
+    dashboard:renderDashboard, membres:renderMembres, finances:renderFinances,
+    cotisations:renderCotisations, evenements:renderEvenements, annonces:renderAnnonces,
+    coran:renderCoran, notifications:renderNotifications
+  };
+  if(map[n]) map[n]();
+}
+function setBN(id){
+  document.querySelectorAll('.bn-item').forEach(b=>b.classList.remove('active'));
+  const el = document.getElementById(id);
+  if(el) el.classList.add('active');
+}
+function openSidebar(){ document.getElementById('sidebar').classList.add('open'); document.getElementById('overlay').classList.add('show'); document.body.style.overflow='hidden'; }
+function closeSidebar(){ document.getElementById('sidebar').classList.remove('open'); document.getElementById('overlay').classList.remove('show'); document.body.style.overflow=''; }
+function openModal(id){ document.getElementById(id).classList.add('show'); document.body.style.overflow='hidden'; const today=new Date().toISOString().slice(0,10); ['m-date','t-date','ev-date'].forEach(did=>{const el=document.getElementById(did);if(el&&!el.value)el.value=today}); }
+function closeModal(id){ document.getElementById(id).classList.remove('show'); document.body.style.overflow=''; }
+function openDetail(id){ document.getElementById(id).classList.add('show'); document.body.style.overflow='hidden'; }
+function closeDetail(id){ document.getElementById(id).classList.remove('show'); document.body.style.overflow=''; }
+function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2800); }
+
+/* ══════════ HELPERS ══════════ */
+const AV_COLORS = ['#0D1B2A','#1A4B7A','#C49A2C','#1A6B47','#6B3FA0','#1A5060','#6B1A1A','#0D3B2A'];
+function colorOf(id){ return AV_COLORS[id % AV_COLORS.length]; }
+function initials(m){ return ((m.prenom[0]||'')+(m.nom[0]||'')).toUpperCase(); }
+function fmtNum(n){ if(n>=1000000) return (n/1000000).toFixed(1)+'M'; if(n>=1000) return Math.round(n/1000)+'k'; return String(n); }
+function fmtDate(d){ if(!d) return '—'; const p=d.split('-'); const M=['Jan','Fév','Mar','Avr','Mai','Jun','Jul','Aoû','Sep','Oct','Nov','Déc']; return p[2]+' '+M[parseInt(p[1])-1]+' '+p[0]; }
+function thisMonth(){ return new Date().toISOString().slice(0,7); }
+function nextId(arr){ return arr.length ? Math.max(...arr.map(x=>x.id))+1 : 1; }
+const MONTHS = ['Jan','Fév','Mar','Avr','Mai','Jun','Jul','Aoû','Sep','Oct','Nov','Déc'];
+
+/* ══════════ DASHBOARD ══════════ */
+function renderDashboard(){
+  const membres = load(KEYS.membres);
+  const transactions = load(KEYS.transactions);
+  const evenements = load(KEYS.evenements);
+  const actifs = membres.filter(m=>m.statut==='actif').length;
+  const rec = transactions.filter(t=>t.type==='recette').reduce((s,t)=>s+t.montant,0);
+  const dep = transactions.filter(t=>t.type==='depense').reduce((s,t)=>s+t.montant,0);
+  const solde = rec - dep;
+  const cotisOk = membres.filter(m=>m.cotisOk).length;
+  const cotisRate = membres.length ? Math.round(cotisOk/membres.length*100) : 0;
+
+  document.getElementById('db-members').textContent = actifs;
+  document.getElementById('db-solde').innerHTML = fmtNum(Math.max(0,solde));
+  document.getElementById('db-cotis').innerHTML = cotisRate+'<em>%</em>';
+
+  const month = thisMonth();
+  const recMois = transactions.filter(t=>t.type==='recette'&&t.date.startsWith(month)).reduce((s,t)=>s+t.montant,0);
+  const depMois = transactions.filter(t=>t.type==='depense'&&t.date.startsWith(month)).reduce((s,t)=>s+t.montant,0);
+  document.getElementById('db-rec').textContent = fmtNum(recMois);
+  document.getElementById('db-dep').textContent = fmtNum(depMois);
+
+  document.getElementById('db-stats').innerHTML = `
+    <div class="stat-card">
+      <div class="sc-ico sc-ico-gold"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+      <div class="sc-val">${membres.length}</div><div class="sc-lbl">Membres totaux</div>
+      <div class="sc-trend t-up">↑ ${actifs} actifs</div>
+    </div>
+    <div class="stat-card">
+      <div class="sc-ico sc-ico-green"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg></div>
+      <div class="sc-val">${fmtNum(Math.max(0,solde))}</div><div class="sc-lbl">Solde FCFA</div>
+      <div class="sc-trend ${solde>=0?'t-up':'t-dn'}">${solde>=0?'↑':'↓'} trésorerie</div>
+    </div>
+    <div class="stat-card">
+      <div class="sc-ico sc-ico-blue"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg></div>
+      <div class="sc-val">${evenements.length}</div><div class="sc-lbl">Événements</div>
+      <div class="sc-trend t-neu">↑ planifiés</div>
+    </div>
+    <div class="stat-card">
+      <div class="sc-ico sc-ico-${cotisRate>=70?'green':'red'}"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+      <div class="sc-val">${cotisRate}%</div><div class="sc-lbl">Cotisations</div>
+      <div class="sc-trend ${cotisRate>=70?'t-up':'t-dn'}">${cotisOk}/${membres.length} à jour</div>
+    </div>`;
+
+  const last5 = [...membres].slice(-5).reverse();
+  document.getElementById('db-membres-list').innerHTML = last5.length
+    ? last5.map(m=>memberRowHTML(m)).join('')
+    : emptyState('Aucun membre enregistré');
+
+  const today = new Date().toISOString().slice(0,10);
+  const upcoming = evenements.filter(e=>e.date>=today).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,4);
+  document.getElementById('db-events-list').innerHTML = upcoming.length
+    ? upcoming.map(e=>eventRowHTML(e)).join('')
+    : emptyState('Aucun événement à venir');
+
+  const commissions = ['Finances','Organisation','Communication','Sociale','Culturelle'];
+  document.getElementById('db-progress').innerHTML = commissions.map(c=>{
+    const cm = membres.filter(m=>m.commission===c);
+    const ok = cm.filter(m=>m.cotisOk).length;
+    const pct = cm.length ? Math.round(ok/cm.length*100) : 0;
+    return `<div class="prog-item">
+      <div class="prog-row"><span class="prog-name">${c}</span><span class="prog-pct">${pct}%</span></div>
+      <div class="prog-track"><div class="prog-fill ${pct<60?'warn':''}" style="width:${pct}%"></div></div>
+      <div class="prog-sub">${ok} / ${cm.length} membres à jour</div>
+    </div>`;
+  }).join('');
+
+  // ─── Graphique barres groupées 6 mois (SVG) ───
+  (function(){
+    const now = new Date();
+    const monthLabels = [];
+    const recData = [];
+    const depData = [];
+    for(let i=5; i>=0; i--){
+      const d = new Date(now.getFullYear(), now.getMonth()-i, 1);
+      const key = d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+      monthLabels.push(['Jan','Fév','Mar','Avr','Mai','Jun','Jul','Aoû','Sep','Oct','Nov','Déc'][d.getMonth()]);
+      recData.push(transactions.filter(t=>t.type==='recette'&&t.date.startsWith(key)).reduce((s,t)=>s+t.montant,0));
+      depData.push(transactions.filter(t=>t.type==='depense'&&t.date.startsWith(key)).reduce((s,t)=>s+t.montant,0));
+    }
+    const allVals = [...recData,...depData];
+    const maxV = Math.max(...allVals, 1);
+    const W=320, H=110, padL=38, padB=22, padT=8, padR=8;
+    const chartW = W-padL-padR;
+    const chartH = H-padT-padB;
+    const nGroups = 6;
+    const groupW = chartW/nGroups;
+    const barW = groupW*0.3;
+    const gap = groupW*0.05;
+    // Y axis ticks
+    const topVal = Math.ceil(maxV/100000)*100000;
+    const yTicks = [0, topVal*0.25, topVal*0.5, topVal*0.75, topVal];
+    function fmtK(v){ return v>=1000000?(v/1000000).toFixed(1)+'M':v>=1000?Math.round(v/1000)+'k':'0'; }
+    function yPos(v){ return padT + chartH - (v/topVal)*chartH; }
+
+    let svg = '<svg viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;overflow:visible">';
+
+    // Grid lines
+    yTicks.forEach(v=>{
+      const y = yPos(v);
+      svg += '<line x1="'+padL+'" y1="'+y+'" x2="'+(W-padR)+'" y2="'+y+'" stroke="rgba(13,27,42,.07)" stroke-width="1"/>';
+      svg += '<text x="'+(padL-4)+'" y="'+(y+3)+'" text-anchor="end" font-family="DM Sans,sans-serif" font-size="8" fill="rgba(13,27,42,.4)">'+fmtK(v)+'</text>';
+    });
+
+    // Bars
+    recData.forEach((r,i)=>{
+      const d = depData[i];
+      const x = padL + i*groupW + gap;
+      const rH = Math.max(2,(r/topVal)*chartH);
+      const dH = Math.max(d>0?2:0,(d/topVal)*chartH);
+      const ry = yPos(r);
+      const dy = yPos(d);
+
+      // Recette bar
+      svg += '<rect x="'+x+'" y="'+ry+'" width="'+barW+'" height="'+rH+'" rx="3" fill="#1A6B47" opacity="0.85"/>';
+      // Depense bar
+      svg += '<rect x="'+(x+barW+gap)+'" y="'+dy+'" width="'+barW+'" height="'+dH+'" rx="3" fill="#B82C2C" opacity="0.8"/>';
+
+      // Value labels on top (only if > 0)
+      if(r>0) svg += '<text x="'+(x+barW/2)+'" y="'+(ry-3)+'" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="7.5" font-weight="600" fill="#1A6B47">'+fmtK(r)+'</text>';
+      if(d>0) svg += '<text x="'+(x+barW+gap+barW/2)+'" y="'+(dy-3)+'" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="7.5" font-weight="600" fill="#B82C2C">'+fmtK(d)+'</text>';
+
+      // Month label
+      const labelX = padL + i*groupW + groupW/2;
+      svg += '<text x="'+labelX+'" y="'+(H-6)+'" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8.5" font-weight="500" fill="rgba(13,27,42,.5)">'+monthLabels[i]+'</text>';
+    });
+
+    // Solde line (recettes - depenses)
+    let linePoints = '';
+    recData.forEach((r,i)=>{
+      const solde = Math.max(0, r - depData[i]);
+      const cx = padL + i*groupW + groupW/2;
+      const cy = yPos(solde);
+      linePoints += (i===0?'M':'L')+cx+','+cy;
+      svg += '<circle cx="'+cx+'" cy="'+cy+'" r="2.5" fill="#0D1B2A" opacity="0.7"/>';
+    });
+    svg += '<path d="'+linePoints+'" fill="none" stroke="#0D1B2A" stroke-width="1.5" stroke-dasharray="4,2" opacity="0.4"/>';
+
+    svg += '</svg>';
+    const el = document.getElementById('db-bar-chart');
+    if(el) el.innerHTML = svg;
+  })();
+
+  // ─── Donut répartition dépenses (SVG) ───
+  (function(){
+    const cats = {};
+    transactions.filter(t=>t.type==='depense').forEach(t=>{
+      cats[t.cat] = (cats[t.cat]||0)+t.montant;
+    });
+    const entries = Object.entries(cats).sort((a,b)=>b[1]-a[1]).slice(0,5);
+    const total = entries.reduce((s,[,v])=>s+v,0);
+    if(!total){ document.getElementById('db-donut-chart').innerHTML=''; return; }
+
+    const COLORS = ['#0D1B2A','#1A4B7A','#B8912A','#1A6B47','#B82C2C'];
+    const CX=54, CY=54, R=42, R2=26;
+    let svgW=320, svgH=108;
+    let svg = '<svg viewBox="0 0 '+svgW+' '+svgH+'" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;overflow:visible">';
+
+    // Donut arcs
+    let startAngle = -Math.PI/2;
+    entries.forEach(([cat,val],i)=>{
+      const slice = (val/total)*2*Math.PI;
+      const endAngle = startAngle+slice;
+      const x1=CX+R*Math.cos(startAngle), y1=CY+R*Math.sin(startAngle);
+      const x2=CX+R*Math.cos(endAngle),   y2=CY+R*Math.sin(endAngle);
+      const ix1=CX+R2*Math.cos(endAngle), iy1=CY+R2*Math.sin(endAngle);
+      const ix2=CX+R2*Math.cos(startAngle),iy2=CY+R2*Math.sin(startAngle);
+      const large = slice>Math.PI?1:0;
+      const gap = 0.03;
+      const sa = startAngle+gap, ea = endAngle-gap;
+      const gx1=CX+R*Math.cos(sa),gy1=CY+R*Math.sin(sa);
+      const gx2=CX+R*Math.cos(ea),gy2=CY+R*Math.sin(ea);
+      const gix1=CX+R2*Math.cos(ea),giy1=CY+R2*Math.sin(ea);
+      const gix2=CX+R2*Math.cos(sa),giy2=CY+R2*Math.sin(sa);
+      const glarge = (ea-sa)>Math.PI?1:0;
+      svg += '<path d="M'+gx1+','+gy1+' A'+R+','+R+' 0 '+glarge+',1 '+gx2+','+gy2+' L'+gix1+','+giy1+' A'+R2+','+R2+' 0 '+glarge+',0 '+gix2+','+giy2+' Z" fill="'+COLORS[i]+'" opacity="0.88"/>';
+      startAngle = endAngle;
+    });
+
+    // Centre label
+    svg += '<text x="'+CX+'" y="'+(CY-5)+'" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="9" fill="rgba(13,27,42,.5)">Total</text>';
+    svg += '<text x="'+CX+'" y="'+(CY+8)+'" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="11" font-weight="700" fill="#0D1B2A">'+fmtNum(total)+'</text>';
+    svg += '<text x="'+CX+'" y="'+(CY+19)+'" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8" fill="rgba(13,27,42,.4)">FCFA</text>';
+
+    // Legend
+    const legendX = 118, legendStartY = 12, lineH = 18;
+    entries.forEach(([cat,val],i)=>{
+      const ly = legendStartY+i*lineH;
+      const pct = Math.round(val/total*100);
+      svg += '<rect x="'+legendX+'" y="'+(ly-1)+'" width="8" height="8" rx="2" fill="'+COLORS[i]+'"/>';
+      const shortCat = cat.length>16 ? cat.slice(0,15)+'…' : cat;
+      svg += '<text x="'+(legendX+12)+'" y="'+(ly+7)+'" font-family="DM Sans,sans-serif" font-size="9" font-weight="500" fill="rgba(13,27,42,.75)">'+shortCat+'</text>';
+      svg += '<text x="'+(svgW-6)+'" y="'+(ly+7)+'" text-anchor="end" font-family="DM Sans,sans-serif" font-size="9" font-weight="700" fill="rgba(13,27,42,.6)">'+pct+'%</text>';
+    });
+
+    svg += '</svg>';
+    const el = document.getElementById('db-donut-chart');
+    if(el) el.innerHTML = svg;
+  })();
+}
+
+
+function memberRowHTML(m, onclick='showMembre'){
+  const bc = m.cotisOk ? 'b-ok' : 'b-late';
+  const bt = m.cotisOk ? 'À jour' : 'Retard';
+  return `<div class="m-row" onclick="${onclick}(${m.id})">
+    <div class="m-av" style="background:${colorOf(m.id)}">${initials(m)}</div>
+    <div class="m-info"><div class="m-name">${m.prenom} ${m.nom}</div><div class="m-meta">Commission ${m.commission}</div></div>
+    <div class="m-right"><div class="badge ${m.statut==='sympathisant'?'b-sym':bc}">${m.statut==='sympathisant'?'Sympat.':bt}</div><div class="m-amount">${fmtNum(m.cotis)} FCFA</div></div>
+  </div>`;
+}
+
+function eventRowHTML(e, onclick='showEvenement'){
+  const d = e.date.split('-');
+  const tagCls = e.type==='Spirituel'?'t-spi':e.type==='Social'?'t-soc':'t-reu';
+  return `<div class="ev-row" onclick="${onclick}(${e.id})">
+    <div class="ev-date"><div class="ev-day">${d[2]}</div><div class="ev-mon">${MONTHS[parseInt(d[1])-1]||''}</div></div>
+    <div class="ev-info"><div class="ev-title">${e.titre}</div><div class="ev-desc">${e.heure} · ${e.lieu}</div><div class="ev-tag ${tagCls}">${e.type}</div></div>
+  </div>`;
+}
+
+function emptyState(msg){
+  return `<div class="empty"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="8" x2="16" y1="12" y2="12"/></svg><p>${msg}</p></div>`;
+}
+
+/* ══════════ MEMBRES ══════════ */
+function renderMembres(){
+  const membres = load(KEYS.membres);
+  let filtered = membres;
+  const q = (document.getElementById('search-membres')||{value:''}).value.toLowerCase();
+  if(q) filtered = filtered.filter(m=>(m.prenom+' '+m.nom+m.tel).toLowerCase().includes(q));
+  if(mFilter==='actif') filtered = filtered.filter(m=>m.statut==='actif');
+  else if(mFilter==='sympathisant') filtered = filtered.filter(m=>m.statut==='sympathisant');
+  else if(mFilter==='retard') filtered = filtered.filter(m=>!m.cotisOk);
+  document.getElementById('membres-count').textContent = `${filtered.length} membre${filtered.length>1?'s':''} enregistré${filtered.length>1?'s':''}`;
+  const container = document.getElementById('membres-list');
+  if(!filtered.length){ container.innerHTML = `<div class="card">${emptyState('Aucun résultat')}</div>`; return; }
+  container.innerHTML = `<div class="card">${filtered.map(m=>memberRowHTML(m)).join('')}</div>`;
+}
+function filterMembres(){ renderMembres(); }
+function setMFilter(f,el){ mFilter=f; document.querySelectorAll('#ftabs-membres .ftab').forEach(t=>t.classList.remove('active')); el.classList.add('active'); renderMembres(); }
+
+function showMembre(id){
+  const m = load(KEYS.membres).find(x=>x.id===id);
+  if(!m) return;
+  selectedMembreId = id;
+  document.getElementById('dm-av').style.background = colorOf(m.id);
+  document.getElementById('dm-av').textContent = initials(m);
+  document.getElementById('dm-name').textContent = m.prenom+' '+m.nom;
+  document.getElementById('dm-role').textContent = `Commission ${m.commission} · ${m.statut}`;
+  document.getElementById('dm-tel').textContent = m.tel||'—';
+  document.getElementById('dm-statut').textContent = m.statut;
+  document.getElementById('dm-commission').textContent = m.commission;
+  document.getElementById('dm-cotis').textContent = fmtNum(m.cotis)+' FCFA/mois';
+  document.getElementById('dm-date').textContent = fmtDate(m.date);
+  document.getElementById('dm-email').textContent = m.email||'—';
+  openDetail('detail-membre');
+}
+function markCotisOk(){
+  const membres = load(KEYS.membres);
+  const idx = membres.findIndex(m=>m.id===selectedMembreId);
+  if(idx>=0){ membres[idx].cotisOk=true; save(KEYS.membres, membres); }
+  closeDetail('detail-membre');
+  toast('Cotisation marquée comme payée');
+  renderPage(currentPage);
+}
+function deleteMembre(){
+  if(!confirm('Supprimer ce membre définitivement ?')) return;
+  save(KEYS.membres, load(KEYS.membres).filter(m=>m.id!==selectedMembreId));
+  closeDetail('detail-membre');
+  toast('Membre supprimé');
+  renderPage(currentPage);
+}
+function saveMembre(){
+  const prenom = document.getElementById('m-prenom').value.trim();
+  const nom = document.getElementById('m-nom').value.trim();
+  if(!prenom||!nom){ toast('Prénom et nom requis'); return; }
+  const membres = load(KEYS.membres);
+  membres.push({
+    id:nextId(membres), prenom, nom,
+    tel:document.getElementById('m-tel').value.trim(),
+    email:document.getElementById('m-email').value.trim(),
+    statut:document.getElementById('m-statut').value,
+    commission:document.getElementById('m-commission').value,
+    cotis:parseInt(document.getElementById('m-cotis').value)||15000,
+    date:document.getElementById('m-date').value||new Date().toISOString().slice(0,10),
+    cotisOk:false
+  });
+  save(KEYS.membres, membres);
+  addNotif(`${prenom} ${nom} a rejoint le dahira`);
+  closeModal('modal-membre');
+  ['m-prenom','m-nom','m-tel','m-email','m-date'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  toast(`${prenom} ${nom} ajouté(e) avec succès`);
+  renderPage(currentPage);
+}
+
+/* ══════════ FINANCES ══════════ */
+function renderFinances(){
+  const transactions = load(KEYS.transactions);
+  const rec = transactions.filter(t=>t.type==='recette').reduce((s,t)=>s+t.montant,0);
+  const dep = transactions.filter(t=>t.type==='depense').reduce((s,t)=>s+t.montant,0);
+  document.getElementById('fin-stats').innerHTML = `
+    <div class="stat-card"><div class="sc-ico sc-ico-green"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></div><div class="sc-val">${fmtNum(rec)}</div><div class="sc-lbl">Total recettes</div></div>
+    <div class="stat-card"><div class="sc-ico sc-ico-red"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 17 13.5 8.5 8.5 13.5 2 7"/><polyline points="16 17 22 17 22 11"/></svg></div><div class="sc-val">${fmtNum(dep)}</div><div class="sc-lbl">Total dépenses</div></div>
+    <div class="stat-card"><div class="sc-ico sc-ico-${rec-dep>=0?'green':'red'}"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="7" rx="2"/></svg></div><div class="sc-val">${fmtNum(Math.abs(rec-dep))}</div><div class="sc-lbl">Solde net</div></div>`;
+  let filtered = [...transactions].reverse();
+  if(tFilter!=='tous') filtered = filtered.filter(t=>t.type===tFilter);
+  const list = document.getElementById('transactions-list');
+  if(!filtered.length){ list.innerHTML = emptyState('Aucune transaction'); return; }
+  list.innerHTML = filtered.map(t=>{
+    const isRec = t.type==='recette';
+    return `<div class="tr-row">
+      <div class="tr-ico" style="background:${isRec?'var(--emerald-bg)':'var(--crimson-bg)'}">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="${isRec?'var(--emerald)':'var(--crimson)'}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${isRec?'<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>':'<polyline points="22 17 13.5 8.5 8.5 13.5 2 7"/><polyline points="16 17 22 17 22 11"/>'}</svg>
+      </div>
+      <div class="tr-info"><div class="tr-name">${t.desc}</div><div class="tr-date">${fmtDate(t.date)} · ${t.cat}</div></div>
+      <div class="tr-amount ${isRec?'tr-rec':'tr-dep'}">${isRec?'+':'-'}${fmtNum(t.montant)}</div>
+    </div>`;
+  }).join('');
+}
+function setTFilter(f,el){ tFilter=f; document.querySelectorAll('#page-finances .ftab').forEach(t=>t.classList.remove('active')); el.classList.add('active'); renderFinances(); }
+function saveTransaction(){
+  const desc = document.getElementById('t-desc').value.trim();
+  const montant = parseInt(document.getElementById('t-montant').value);
+  if(!desc||!montant){ toast('Description et montant requis'); return; }
+  const transactions = load(KEYS.transactions);
+  transactions.push({id:nextId(transactions),type:document.getElementById('t-type').value,desc,montant,date:document.getElementById('t-date').value||new Date().toISOString().slice(0,10),cat:document.getElementById('t-cat').value,note:document.getElementById('t-note').value});
+  save(KEYS.transactions, transactions);
+  closeModal('modal-transaction');
+  ['t-desc','t-montant','t-note'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  toast('Transaction enregistrée');
+  renderPage(currentPage);
+}
+
+/* ══════════ COTISATIONS ══════════ */
+const MOIS_NAMES = ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+let cotisYear = new Date().getFullYear(), selectedCotisMembreId = null;
+function getCotisKey(id){ return 'sd_cotis_'+id; }
+function loadCotis(id){ try{ return JSON.parse(localStorage.getItem(getCotisKey(id))||'{}'); }catch{ return {}; } }
+function saveCotis(id,data){ localStorage.setItem(getCotisKey(id), JSON.stringify(data)); }
+function isFutureMonth(year,month){ const now=new Date(); return year>now.getFullYear()||(year===now.getFullYear()&&month>now.getMonth()); }
+
+function renderCotisations(){
+  const membres = load(KEYS.membres);
+  const now = new Date();
+  const commissions = ['Finances','Organisation','Communication','Sociale','Culturelle'];
+  document.getElementById('cotis-progress').innerHTML = commissions.map(c=>{
+    const cm = membres.filter(m=>m.commission===c);
+    const ok = cm.filter(m=>m.cotisOk).length;
+    const pct = cm.length ? Math.round(ok/cm.length*100) : 0;
+    return `<div class="prog-item">
+      <div class="prog-row"><span class="prog-name">${c}</span><span class="prog-pct">${pct}%</span></div>
+      <div class="prog-track"><div class="prog-fill ${pct<60?'warn':''}" style="width:${pct}%"></div></div>
+      <div class="prog-sub">${ok} / ${cm.length} à jour ce mois</div>
+    </div>`;
+  }).join('');
+  const list = document.getElementById('cotis-membres');
+  if(!membres.length){ list.innerHTML = emptyState('Aucun membre'); return; }
+  list.innerHTML = membres.map(m=>{
+    const cotis = loadCotis(m.id);
+    let dots = '';
+    for(let mo=0;mo<12;mo++){
+      const future = isFutureMonth(now.getFullYear(),mo);
+      const key = now.getFullYear()+'-'+String(mo+1).padStart(2,'0');
+      const paid = cotis[key]==='paid';
+      let cls = 'cmm-future';
+      if(!future) cls = paid?'cmm-paid':'cmm-due';
+      dots += `<div class="cmm ${cls}" title="${MONTHS[mo]}">${MONTHS[mo][0]}</div>`;
+    }
+    return `<div class="member-cotis-row" onclick="openCotisDetail(${m.id})">
+      <div class="m-av" style="background:${colorOf(m.id)}">${initials(m)}</div>
+      <div class="m-info">
+        <div class="m-name">${m.prenom} ${m.nom}</div>
+        <div style="font-size:11px;color:var(--ink-40)">${fmtNum(m.cotis)} FCFA/mois</div>
+        <div class="cotis-months-mini">${dots}</div>
+      </div>
+      <div class="m-right"><div class="badge ${m.cotisOk?'b-ok':'b-late'}">${m.cotisOk?'À jour':'Retard'}</div></div>
+    </div>`;
+  }).join('');
+}
+
+function openCotisDetail(membreId){
+  const m = load(KEYS.membres).find(x=>x.id===membreId);
+  if(!m) return;
+  selectedCotisMembreId = membreId;
+  cotisYear = new Date().getFullYear();
+  document.getElementById('cd-av').style.background = colorOf(m.id);
+  document.getElementById('cd-av').textContent = initials(m);
+  document.getElementById('cd-name').textContent = m.prenom+' '+m.nom;
+  document.getElementById('cd-sub').textContent = `Commission ${m.commission} · ${fmtNum(m.cotis)} FCFA/mois`;
+  renderCotisDetail(m);
+  openDetail('detail-cotis');
+}
+function renderCotisDetail(m){
+  if(!m) m = load(KEYS.membres).find(x=>x.id===selectedCotisMembreId);
+  if(!m) return;
+  const cotis = loadCotis(m.id);
+  const now = new Date();
+  const joinDate = new Date(m.date||'2024-01-01');
+  document.getElementById('cd-year').textContent = cotisYear;
+  let totalPaid=0, totalDue=0;
+  for(let y=joinDate.getFullYear();y<=now.getFullYear();y++){
+    const startM=(y===joinDate.getFullYear()?joinDate.getMonth():0), endM=(y===now.getFullYear()?now.getMonth():11);
+    for(let mo=startM;mo<=endM;mo++){
+      const key=y+'-'+String(mo+1).padStart(2,'0');
+      if(cotis[key]==='paid') totalPaid++; else totalDue++;
+    }
+  }
+  document.getElementById('cd-paid').textContent = totalPaid;
+  document.getElementById('cd-due').textContent = totalDue;
+  document.getElementById('cd-total-m').textContent = fmtNum(totalDue*m.cotis);
+  let yearAmt = 0;
+  for(let mo=0;mo<12;mo++){
+    const key=cotisYear+'-'+String(mo+1).padStart(2,'0');
+    if(cotis[key]==='paid') yearAmt+=m.cotis;
+  }
+  document.getElementById('cd-year-total').textContent = fmtNum(yearAmt)+' FCFA';
+  let html = '';
+  for(let mo=0;mo<12;mo++){
+    const key = cotisYear+'-'+String(mo+1).padStart(2,'0');
+    const future = isFutureMonth(cotisYear, mo);
+    const beforeJoin = cotisYear<joinDate.getFullYear()||(cotisYear===joinDate.getFullYear()&&mo<joinDate.getMonth());
+    const isPaid = cotis[key]==='paid';
+    let cls, amtText;
+    if(beforeJoin||future){ cls='cdm-future'; amtText=beforeJoin?'N/A':'À venir'; }
+    else if(isPaid){ cls='cdm-paid'; amtText=fmtNum(m.cotis)+' F'; }
+    else{ cls='cdm-due'; amtText=fmtNum(m.cotis)+' F'; }
+    const clickable = (future||beforeJoin) ? 'style="cursor:default;opacity:.5"' : 'onclick="toggleMonth('+mo+')"';
+    const nameColor = isPaid ? 'var(--emerald)' : (!future&&!beforeJoin ? 'var(--crimson)' : 'var(--ink-40)');
+    const amtColor = nameColor;
+    html += '<div class="cd-month-cell '+cls+'" '+clickable+'>'
+          + (isPaid ? '<span class="cdm-check" style="color:var(--emerald)">&#10003;</span>' : '')
+          + '<span class="cdm-name" style="color:'+nameColor+'">'+MONTHS[mo].slice(0,3)+'</span>'
+          + '<span class="cdm-amount" style="color:'+amtColor+'">'+amtText+'</span>'
+  }
+  document.getElementById('cd-months-grid').innerHTML = html;
+  const thisKey = now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');
+  const membres = load(KEYS.membres);
+  const idx = membres.findIndex(x=>x.id===m.id);
+  if(idx>=0){ membres[idx].cotisOk=(cotis[thisKey]==='paid'); save(KEYS.membres, membres); }
+}
+function toggleMonth(mo){
+  const m = load(KEYS.membres).find(x=>x.id===selectedCotisMembreId);
+  if(!m) return;
+  const cotis = loadCotis(m.id);
+  const key = cotisYear+'-'+String(mo+1).padStart(2,'0');
+  if(cotis[key]==='paid'){
+    delete cotis[key];
+    toast(MOIS_NAMES[mo]+' — non payé');
+  } else {
+    cotis[key] = 'paid';
+    const transactions = load(KEYS.transactions);
+    transactions.push({id:nextId(transactions),type:'recette',desc:`Cotisation ${m.prenom} ${m.nom} – ${MOIS_NAMES[mo].slice(0,3)} ${cotisYear}`,montant:m.cotis,date:cotisYear+'-'+String(mo+1).padStart(2,'0')+'-01',cat:'Cotisations',note:''});
+    save(KEYS.transactions, transactions);
+    toast(MOIS_NAMES[mo]+' payé — '+fmtNum(m.cotis)+' FCFA');
+  }
+  saveCotis(m.id, cotis);
+  renderCotisDetail(m);
+  if(currentPage==='dashboard') renderDashboard();
+  if(currentPage==='cotisations') renderCotisations();
+}
+function changeCotisYear(delta){ cotisYear+=delta; renderCotisDetail(null); }
+function payAllDue(){
+  const m = load(KEYS.membres).find(x=>x.id===selectedCotisMembreId);
+  if(!m) return;
+  const cotis = loadCotis(m.id);
+  const now = new Date();
+  const joinDate = new Date(m.date||'2024-01-01');
+  let count = 0;
+  const transactions = load(KEYS.transactions);
+  for(let mo=0;mo<12;mo++){
+    if(isFutureMonth(cotisYear,mo)) continue;
+    const d = new Date(cotisYear,mo,1);
+    if(d < new Date(joinDate.getFullYear(),joinDate.getMonth(),1)) continue;
+    const key = cotisYear+'-'+String(mo+1).padStart(2,'0');
+    if(cotis[key]!=='paid'){
+      cotis[key]='paid';
+      transactions.push({id:nextId(transactions),type:'recette',desc:`Cotisation ${m.prenom} ${m.nom} – ${MOIS_NAMES[mo].slice(0,3)} ${cotisYear}`,montant:m.cotis,date:key+'-01',cat:'Cotisations',note:''});
+      count++;
+    }
+  }
+  save(KEYS.transactions, transactions);
+  saveCotis(m.id, cotis);
+  toast(`${count} mois réglés — ${fmtNum(count*m.cotis)} FCFA`);
+  renderCotisDetail(m);
+  if(currentPage==='dashboard') renderDashboard();
+  if(currentPage==='cotisations') renderCotisations();
+}
+
+/* ══════════ ÉVÉNEMENTS ══════════ */
+function renderEvenements(){
+  const ev = load(KEYS.evenements);
+  let filtered = [...ev].sort((a,b)=>a.date.localeCompare(b.date));
+  if(evFilter!=='tous') filtered = filtered.filter(e=>e.type===evFilter);
+  const list = document.getElementById('events-list');
+  if(!filtered.length){ list.innerHTML=`<div class="card">${emptyState('Aucun événement')}</div>`; return; }
+  list.innerHTML = `<div class="card">${filtered.map(e=>eventRowHTML(e)).join('')}</div>`;
+}
+function setEvFilter(f,el){ evFilter=f; document.querySelectorAll('#page-evenements .ftab').forEach(t=>t.classList.remove('active')); el.classList.add('active'); renderEvenements(); }
+function showEvenement(id){
+  const ev = load(KEYS.evenements).find(e=>e.id===id);
+  if(!ev) return;
+  selectedEvId = id;
+  document.getElementById('dev-type-label').textContent = ev.type;
+  document.getElementById('dev-title').textContent = ev.titre;
+  document.getElementById('dev-date').textContent = fmtDate(ev.date);
+  document.getElementById('dev-heure').textContent = ev.heure;
+  document.getElementById('dev-lieu').textContent = ev.lieu;
+  document.getElementById('dev-desc').textContent = ev.desc||'Aucune description.';
+  openDetail('detail-evenement');
+}
+function deleteEvenement(){
+  if(!confirm('Supprimer cet événement ?')) return;
+  save(KEYS.evenements, load(KEYS.evenements).filter(e=>e.id!==selectedEvId));
+  closeDetail('detail-evenement');
+  toast('Événement supprimé');
+  renderPage(currentPage);
+}
+function saveEvenement(){
+  const titre = document.getElementById('ev-titre').value.trim();
+  const date = document.getElementById('ev-date').value;
+  if(!titre||!date){ toast('Titre et date requis'); return; }
+  const evenements = load(KEYS.evenements);
+  evenements.push({id:nextId(evenements),titre,date,heure:document.getElementById('ev-heure').value||'09:00',lieu:document.getElementById('ev-lieu').value.trim()||'À définir',type:document.getElementById('ev-type').value,desc:document.getElementById('ev-desc').value.trim()});
+  save(KEYS.evenements, evenements);
+  addNotif(`Nouvel événement : ${titre}`);
+  closeModal('modal-evenement');
+  ['ev-titre','ev-lieu','ev-desc'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  toast('Événement créé');
+  renderPage(currentPage);
+}
+
+/* ══════════ ANNONCES ══════════ */
+function renderAnnonces(){
+  const annonces = load(KEYS.annonces).reverse();
+  const list = document.getElementById('annonces-list');
+  if(!annonces.length){ list.innerHTML = emptyState('Aucune annonce'); return; }
+  list.innerHTML = annonces.map(a=>`
+    <div class="ann-item">
+      <div class="ann-top">
+        <div class="ann-av">${a.auteur.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase()}</div>
+        <div><div class="ann-author">${a.auteur}</div><div class="ann-date">${fmtDate(a.date)}</div></div>
+        ${a.importance==='urgente'?'<div class="ann-urgent">Urgent</div>':''}
+      </div>
+      <div class="ann-title">${a.titre}</div>
+      <div class="ann-body">${a.body}</div>
+    </div>`).join('');
+}
+function saveAnnonce(){
+  const titre = document.getElementById('an-titre').value.trim();
+  const body = document.getElementById('an-body').value.trim();
+  if(!titre||!body){ toast('Titre et message requis'); return; }
+  const annonces = load(KEYS.annonces);
+  annonces.push({id:nextId(annonces),titre,body,auteur:'Moussa Amar',date:new Date().toISOString().slice(0,10),importance:document.getElementById('an-importance').value});
+  save(KEYS.annonces, annonces);
+  addNotif(`Nouvelle annonce : ${titre}`);
+  closeModal('modal-annonce');
+  ['an-titre','an-body'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  toast('Annonce publiée');
+  renderPage(currentPage);
+}
+
+/* ══════════ CORAN ══════════ */
+function renderCoran(){
+  const hizbs = load(KEYS.coran);
+  const done = hizbs.filter(h=>h.status==='done').length;
+  const pct = Math.round(done/30*100);
+  document.getElementById('coran-prog').style.width = pct+'%';
+  document.getElementById('coran-stat').textContent = `${done} / 30 Juz' complétés`;
+  document.getElementById('coran-pct').textContent = pct+'%';
+  document.getElementById('hizb-grid').innerHTML = hizbs.map(h=>{
+    let cls='hizb-free';
+    if(h.status==='mine') cls='hizb-mine';
+    else if(h.status==='done') cls='hizb-done';
+    else if(h.status==='taken') cls='hizb-taken';
+    return `<div class="hizb-cell ${cls}" onclick="selectHizb(${h.id})" title="${h.user||'Libre'}">
+      <span class="juz-lbl">Juz'</span>
+      <span class="juz-num">${h.id}</span>
+    </div>`;
+  }).join('');
+}
+function selectHizb(id){
+  const hizbs = load(KEYS.coran);
+  const h = hizbs.find(x=>x.id===id);
+  if(!h) return;
+  if(h.status==='taken'){ toast('Déjà réservé par '+h.user); return; }
+  if(h.status==='done'){ toast('Juz\' déjà complété'); return; }
+  if(h.status==='mine'){ h.status='done'; h.user='Moi'; save(KEYS.coran, hizbs); toast(`Juz' ${id} terminé ✓`); }
+  else{ h.status='mine'; h.user='Moi'; save(KEYS.coran, hizbs); toast(`Juz' ${id} réservé`); }
+  renderCoran();
+}
+
+/* ══════════ NOTIFICATIONS ══════════ */
+function renderNotifications(){
+  const notifs = load(KEYS.notifs);
+  notifs.forEach(n=>n.read=true);
+  save(KEYS.notifs, notifs);
+  updateNotifBadge();
+  const list = document.getElementById('notif-list');
+  if(!notifs.length){ list.innerHTML = emptyState('Aucune notification'); return; }
+  list.innerHTML = notifs.map(n=>`
+    <div class="notif-item ${n.read?'':'unread'}">
+      <div class="notif-dot ${n.read?'read':''}"></div>
+      <div><div class="notif-text">${n.text}</div><div class="notif-time">${n.time}</div></div>
+    </div>`).join('');
+}
+function addNotif(text){
+  const notifs = load(KEYS.notifs);
+  notifs.unshift({id:nextId(notifs), text, time:"À l'instant", read:false});
+  save(KEYS.notifs, notifs);
+  updateNotifBadge();
+}
+function updateNotifBadge(){
+  const u = load(KEYS.notifs).filter(n=>!n.read).length;
+  const b = document.getElementById('notif-count');
+  if(b){ b.textContent=u; b.style.display=u>0?'flex':'none'; }
+}
+function openContextAdd(){
+  const map = {dashboard:'modal-membre',membres:'modal-membre',finances:'modal-transaction',evenements:'modal-evenement',annonces:'modal-annonce',cotisations:'modal-transaction'};
+  openModal(map[currentPage]||'modal-membre');
+}
+
+/* ══════════ CLOSE ON BACKDROP ══════════ */
+document.querySelectorAll('.modal-bg').forEach(bg=>{bg.addEventListener('click',function(e){if(e.target===this)this.classList.remove('show');});});
+document.querySelectorAll('.detail-modal').forEach(bg=>{bg.addEventListener('click',function(e){if(e.target===this)this.classList.remove('show');});});
+
+/* ══════════ HEURES DE PRIÈRES — Dakar ══════════ */
+function getPrayerTimes(){
+  const now = new Date();
+  const doy = Math.floor((now - new Date(now.getFullYear(),0,0)) / 86400000);
+  const offset = Math.sin((doy - 80) * Math.PI / 180) * 42;
+  const base = {
+    fajr:    { h:5,  m: 28 + Math.round(offset * 0.6) },
+    dhuhr:   { h:13, m: 14 + Math.round(offset * 0.1) },
+    asr:     { h:16, m: 28 + Math.round(offset * 0.3) },
+    maghrib: { h:19, m: 18 + Math.round(offset * 0.5) },
+    isha:    { h:20, m: 28 + Math.round(offset * 0.4) },
+  };
+  for(const k in base){
+    while(base[k].m >= 60){ base[k].h++; base[k].m -= 60; }
+    while(base[k].m < 0){ base[k].h--; base[k].m += 60; }
+  }
+  return base;
+}
+function fp(h,m){ return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0'); }
+function toMins(h,m){ return h*60+m; }
+const PRAYERS = [
+  {key:'fajr',    name:'Fajr',    ar:'الفجر',  icon:'🌙'},
+  {key:'dhuhr',   name:'Dhuhr',   ar:'الظهر',  icon:'☀️'},
+  {key:'asr',     name:'Asr',     ar:'العصر',  icon:'🌤'},
+  {key:'maghrib', name:'Maghrib', ar:'المغرب', icon:'🌅'},
+  {key:'isha',    name:'Isha',    ar:'العشاء', icon:'🌃'},
+];
+function getHijriDate(){
+  const jd = Math.floor(new Date().getTime()/86400000 + 2440587.5);
+  const l=jd-1948440+10632,n=Math.floor((l-1)/10631),ll=l-10631*n+354;
+  const j=Math.floor((10985-ll)/5316)*Math.floor((50*ll)/17719)+Math.floor(ll/5670)*Math.floor((43*ll)/15238);
+  const ll2=ll-Math.floor((30-j)/15)*Math.floor((17719*j)/50)-Math.floor(j/16)*Math.floor((15238*j)/43)+29;
+  const month=Math.floor((24*ll2)/709),day=ll2-Math.floor((709*month)/24),year=30*n+j-30;
+  const M=['Muharram','Safar','Rabi I','Rabi II','Jumada I','Jumada II','Rajab','Sha\'ban','Ramadan','Shawwal','Dhul-Qa\'da','Dhul-Hijja'];
+  return `${day} ${M[month-1]||''} ${year} H`;
+}
+function renderPrayerCard(){
+  const times = getPrayerTimes();
+  const now = new Date();
+  const nowMins = toMins(now.getHours(), now.getMinutes());
+  document.getElementById('prayer-hijri').textContent = getHijriDate();
+  let nextIdx = PRAYERS.findIndex((p,i)=> toMins(times[p.key].h, times[p.key].m) > nowMins);
+  if(nextIdx === -1) nextIdx = 0;
+  const nextP = PRAYERS[nextIdx];
+  const nextT = times[nextP.key];
+  let diffMins = toMins(nextT.h, nextT.m) - nowMins;
+  if(diffMins < 0) diffMins += 1440;
+  document.getElementById('next-prayer-name').textContent = nextP.name;
+  document.getElementById('next-prayer-time').textContent = fp(nextT.h, nextT.m);
+  const dh = Math.floor(diffMins/60), dm = diffMins%60;
+  document.getElementById('prayer-countdown').textContent = dh>0 ? `dans ${dh}h ${dm}min` : `dans ${dm} min`;
+  document.getElementById('prayer-grid').innerHTML = PRAYERS.map((p,i)=>{
+    const t = times[p.key];
+    const pMins = toMins(t.h, t.m);
+    const isCurrent = i===nextIdx;
+    const isPassed = pMins < nowMins && !isCurrent;
+    let cls = 'prayer-item';
+    if(isCurrent) cls += ' current';
+    if(isPassed) cls += ' passed';
+    return `<div class="${cls}"><div class="p-icon">${p.icon}</div><div class="p-name">${p.name}</div><div class="p-time">${fp(t.h,t.m)}</div></div>`;
+  }).join('');
+}
+function initPrayers(){ renderPrayerCard(); setInterval(renderPrayerCard, 60000); }
+</script>
+</body>
+</html>
